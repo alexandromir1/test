@@ -3,507 +3,153 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dropdown Research — плотная форма</title>
+  <title>Dropdown Research — наименование бумаги</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/dropdown-research.css?v=20260727-2" />
+  <link rel="stylesheet" href="css/dropdown-research.css?v=20260727-3" />
 </head>
 <body>
   <header class="page-header">
     <div class="page-header-inner">
-      <p class="eyebrow">UX Research · Fintech · Layout</p>
-      <h1>Как уместить длинные названия<br>в плотной форме заявки</h1>
+      <p class="eyebrow">UX Research · Параметры заявки</p>
+      <h1>Куда поставить «Наименование бумаги»</h1>
       <p class="lead">
-        Проблема не в самом dropdown, а в <strong>месте в строке</strong>: уже есть Договор, Класс, Тип, Акт. цена —
-        и добавляется ещё инструмент с полным именем. Ниже — текущая боль и варианты,
-        как разложить поля так, чтобы названия помещались.
+        В строке уже плотно: Договор, Инструмент, Класс, Тип, Акт. цена, Цена + блок Количество/Объём.
+        Нужно добавить длинное <strong>наименование</strong>, не разваливая текущую сетку.
+        Ниже — текущий вид и <strong>4 рабочих варианта</strong> с минимальным вмешательством.
       </p>
-      <p class="meta">Контекстные макеты формы · не изолированные дропдауны</p>
     </div>
   </header>
 
   <main class="page-main">
-    <!-- PROBLEM -->
-    <section class="card card-problem">
-      <div class="card-badge problem">Проблема</div>
-      <h2>Сейчас: узкое поле в плотной строке</h2>
-      <p class="card-desc">
-        Меню обрезает «Газпром нефть-003Р-…», появляется горизонтальный скролл.
-        Когда добавят полные названия — станет ещё хуже. Поле-триггер узкое, потому что
-        делит ширину с 4–5 соседями.
-      </p>
-
-      <div class="form-shell">
-        <h3 class="form-title">Параметры заявки</h3>
-        <div class="form-top">
-          <div class="field-block grow">
-            <label>Тип *</label>
-            <div class="fake-input">Карманная</div>
-          </div>
-          <div class="field-block mid">
-            <label>Счет</label>
-            <div class="fake-input">82716</div>
-          </div>
-        </div>
-        <div class="file-row">
-          <span class="file-icon">xls</span>
-          <span class="file-name">pocket-order-tem…</span>
-        </div>
-
-        <div class="form-row cramped" id="problemDemo">
-          <div class="field-block">
-            <label>Договор</label>
-            <div class="fake-input has-chevron">Договор №1</div>
-          </div>
-          <div class="field-block instrument-slot">
-            <label>Инструмент</label>
-            <div class="dd dd-inline" data-dd="problem">
-              <button type="button" class="dd-trigger narrow-trigger">
-                <span class="dd-trigger-text is-placeholder">Выберите…</span>
-                <svg class="dd-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
-              </button>
-              <div class="dd-panel dd-panel-problem" hidden>
-                <div class="dd-list"></div>
-                <div class="scroll-hint">← горизонтальный скролл — антипаттерн</div>
-              </div>
-            </div>
-          </div>
-          <div class="field-block sm">
-            <label>Класс</label>
-            <div class="fake-input has-chevron">XSHE</div>
-          </div>
-          <div class="field-block sm">
-            <label>Тип</label>
-            <div class="fake-input has-chevron">BUY</div>
-          </div>
-          <div class="field-block sm">
-            <label>Акт. цена</label>
-            <div class="fake-input disabled">1.31700 ¥</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="callout warn">
-        <strong>Суть:</strong> даже если сделать меню шире, <em>выбранное значение в самом поле</em>
-        всё равно обрежется. Нужно решать и layout строки, и паттерн выбора.
-      </div>
+    <!-- AS-IS -->
+    <section class="card">
+      <div class="card-badge muted">Сейчас</div>
+      <h2>Как выглядит строка без нового поля</h2>
+      <p class="card-desc">Ориентир по скрину: короткие коды в «Инструмент», справа — количество и объём.</p>
+      <div class="app-frame" data-demo="asis"></div>
     </section>
 
-    <!-- A -->
-    <section class="card" data-variant="A">
-      <div class="card-badge recommended">A · Рекомендуемый баланс</div>
-      <h2>Инструмент на всю ширину отдельной строкой</h2>
+    <!-- V1 -->
+    <section class="card">
+      <div class="card-badge recommended">1 · Рекомендую</div>
+      <h2>Наименование второй строкой под полями</h2>
       <p class="card-desc">
-        Вторичные поля (Договор / Класс / Тип / Цена) остаются в компактной строке.
-        Инструмент — на строку ниже на 100% ширины: и триггер, и меню читаемые.
+        Горизонтальный ряд <em>не трогаем</em>. Под ним — на всю ширину контролов
+        read-only «Наименование бумаги». Имя читается целиком, сетка колонок та же.
       </p>
-
-      <div class="form-shell">
-        <h3 class="form-title">Параметры заявки</h3>
-        <div class="form-top">
-          <div class="field-block grow"><label>Тип *</label><div class="fake-input">Карманная</div></div>
-          <div class="field-block mid"><label>Счет</label><div class="fake-input">82716</div></div>
-        </div>
-        <div class="form-row">
-          <div class="field-block"><label>Договор</label><div class="fake-input has-chevron">Договор №1</div></div>
-          <div class="field-block sm"><label>Класс</label><div class="fake-input has-chevron">XSHE</div></div>
-          <div class="field-block sm"><label>Тип</label><div class="fake-input has-chevron">BUY</div></div>
-          <div class="field-block sm"><label>Акт. цена</label><div class="fake-input disabled">1.31700 ¥</div></div>
-        </div>
-        <div class="form-row">
-          <div class="field-block full">
-            <label>Инструмент</label>
-            <div class="dd" data-dd="fullrow">
-              <button type="button" class="dd-trigger">
-                <span class="dd-trigger-text is-placeholder">Выберите инструмент</span>
-                <svg class="dd-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
-              </button>
-              <div class="dd-panel dd-panel-full" hidden>
-                <div class="dd-search-box sticky">
-                  <input type="search" class="dd-search-input" placeholder="Название или ISIN…" autocomplete="off" />
-                </div>
-                <div class="dd-list"></div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
+      <div class="app-frame" data-demo="v1"></div>
       <div class="pros-cons">
         <div><strong>Плюсы</strong><ul>
-          <li>Выбранное имя видно целиком в поле</li>
-          <li>Меню = ширина формы, без «улёта» за край</li>
-          <li>Минимум ломки текущей сетки</li>
+          <li>Ноль перестройки текущих колонок</li>
+          <li>Длинное имя помещается без «…»</li>
+          <li>Просто внедрить</li>
         </ul></div>
         <div><strong>Минусы</strong><ul>
-          <li>+1 вертикальная строка</li>
-          <li>Инструмент визуально «отделён» от Класс/Тип</li>
+          <li>+~28px высоты на каждую строку</li>
+          <li>При 50+ строках список станет выше</li>
         </ul></div>
       </div>
     </section>
 
-    <!-- B -->
-    <section class="card" data-variant="B">
-      <h2>B. Узкое поле + широкое меню (overflow)</h2>
+    <!-- V2 -->
+    <section class="card">
+      <div class="card-badge recommended">2 · Сильный кандидат</div>
+      <h2>Код в «Инструмент» + имя рядом узким полем</h2>
       <p class="card-desc">
-        Layout строки не меняем. Триггер остаётся узким, меню открывается на ~520px
-        влево/по форме. В триггере — усечённое имя + ISIN мелким текстом.
+        Добавляем колонку «Наименование» сразу после Инструмента (~180px).
+        В поле — усечение + tooltip; по клику — широкое меню/поиск с полным именем.
+        Соседние поля чуть сжаты, но ряд один.
       </p>
-
-      <div class="form-shell">
-        <h3 class="form-title">Параметры заявки</h3>
-        <div class="form-row cramped">
-          <div class="field-block"><label>Договор</label><div class="fake-input has-chevron">Договор №1</div></div>
-          <div class="field-block instrument-slot">
-            <label>Инструмент</label>
-            <div class="dd" data-dd="overflow">
-              <button type="button" class="dd-trigger narrow-trigger multi-line-trigger">
-                <span class="dd-trigger-stack">
-                  <span class="dd-trigger-text is-placeholder">Выберите…</span>
-                  <span class="dd-trigger-sub"></span>
-                </span>
-                <svg class="dd-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
-              </button>
-              <div class="dd-panel dd-panel-overflow" hidden>
-                <div class="dd-search-box sticky">
-                  <input type="search" class="dd-search-input" placeholder="Поиск…" autocomplete="off" />
-                </div>
-                <div class="dd-list"></div>
-              </div>
-            </div>
-          </div>
-          <div class="field-block sm"><label>Класс</label><div class="fake-input has-chevron">XSHE</div></div>
-          <div class="field-block sm"><label>Тип</label><div class="fake-input has-chevron">BUY</div></div>
-          <div class="field-block sm"><label>Акт. цена</label><div class="fake-input disabled">1.31700 ¥</div></div>
-        </div>
-        <p class="inline-note">В закрытом поле имя обрежется — полный текст только в меню / tooltip.</p>
-      </div>
-
+      <div class="app-frame" data-demo="v2"></div>
       <div class="pros-cons">
         <div><strong>Плюсы</strong><ul>
-          <li>Не ломает текущую однострочную сетку</li>
-          <li>Быстро внедрить</li>
+          <li>Имя видно в строке без лишней высоты</li>
+          <li>Выбор и отображение в одном месте</li>
         </ul></div>
         <div><strong>Минусы</strong><ul>
-          <li>После выбора полное имя в поле не видно</li>
-          <li>Меню может перекрывать соседние поля / уезжать за viewport</li>
+          <li>Все колонки становятся теснее</li>
+          <li>В закрытом поле имя всё равно с «…»</li>
         </ul></div>
       </div>
     </section>
 
-    <!-- C -->
-    <section class="card" data-variant="C">
-      <h2>C. Инструмент «съедает» ширину строки (flex)</h2>
+    <!-- V3 -->
+    <section class="card">
+      <div class="card-badge realistic">3 · Без новых колонок слева</div>
+      <h2>Имя в правом блоке (над количеством)</h2>
       <p class="card-desc">
-        Договор / Класс / Тип / Цена — фиксированно узкие. Инструмент — <code>flex: 1</code>,
-        забирает всё свободное место (~40–50% строки).
+        Левые контролы как сейчас. «Наименование» живёт в правой зоне метаданных —
+        там уже есть воздух у Количество/Объём. Кликом открывается выбор.
       </p>
-
-      <div class="form-shell">
-        <h3 class="form-title">Параметры заявки</h3>
-        <div class="form-row flex-priority">
-          <div class="field-block fixed-w"><label>Договор</label><div class="fake-input has-chevron">Договор №1</div></div>
-          <div class="field-block grow">
-            <label>Инструмент</label>
-            <div class="dd" data-dd="flex">
-              <button type="button" class="dd-trigger">
-                <span class="dd-trigger-text is-placeholder">Выберите инструмент</span>
-                <svg class="dd-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
-              </button>
-              <div class="dd-panel dd-panel-stretch" hidden>
-                <div class="dd-search-box sticky">
-                  <input type="search" class="dd-search-input" placeholder="Поиск…" autocomplete="off" />
-                </div>
-                <div class="dd-list"></div>
-              </div>
-            </div>
-          </div>
-          <div class="field-block fixed-sm"><label>Класс</label><div class="fake-input has-chevron">XSHE</div></div>
-          <div class="field-block fixed-sm"><label>Тип</label><div class="fake-input has-chevron">BUY</div></div>
-          <div class="field-block fixed-sm"><label>Акт. цена</label><div class="fake-input disabled">1.317 ¥</div></div>
-        </div>
-      </div>
-
+      <div class="app-frame" data-demo="v3"></div>
       <div class="pros-cons">
         <div><strong>Плюсы</strong><ul>
-          <li>Одна строка сохранена</li>
-          <li>Выбранное значение читается лучше, чем в B</li>
+          <li>Левая сетка полей не меняется</li>
+          <li>Длинный текст получает ~280–320px</li>
         </ul></div>
         <div><strong>Минусы</strong><ul>
-          <li>На узких экранах снова тесно</li>
-          <li>Самые длинные названия всё равно обрежутся</li>
+          <li>Имя визуально далеко от «Инструмент»</li>
+          <li>Правый блок станет выше/плотниeе</li>
         </ul></div>
       </div>
     </section>
 
-    <!-- D -->
-    <section class="card" data-variant="D">
-      <div class="card-badge realistic">D · Сильный кандидат</div>
-      <h2>Две зоны: код в строке + имя рядом</h2>
+    <!-- V4 -->
+    <section class="card">
+      <div class="card-badge realistic">4 · Если имя выбирают вручную</div>
+      <h2>Двухстрочный «Инструмент» + модалка</h2>
       <p class="card-desc">
-        В компактной ячейке выбираем/показываем <strong>тикер/ISIN</strong>.
-        Полное название — read-only текст справа (или под строкой), не внутри узкого input.
+        Отдельной колонки нет: ячейка Инструмент чуть выше — код + усечённое имя.
+        Полный выбор — в модалке с поиском (удобно, когда справочник большой).
       </p>
-
-      <div class="form-shell">
-        <h3 class="form-title">Параметры заявки</h3>
-        <div class="form-row cramped align-end">
-          <div class="field-block"><label>Договор</label><div class="fake-input has-chevron">Договор №1</div></div>
-          <div class="field-block instrument-code">
-            <label>Инструмент</label>
-            <div class="dd" data-dd="code">
-              <button type="button" class="dd-trigger">
-                <span class="dd-trigger-text is-placeholder">ISIN / тикер</span>
-                <svg class="dd-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
-              </button>
-              <div class="dd-panel dd-panel-overflow" hidden>
-                <div class="dd-search-box sticky">
-                  <input type="search" class="dd-search-input" placeholder="Поиск…" autocomplete="off" />
-                </div>
-                <div class="dd-list"></div>
-              </div>
-            </div>
-          </div>
-          <div class="name-aside" id="codeNameAside" aria-live="polite">
-            <span class="name-aside-label">Наименование</span>
-            <span class="name-aside-value is-empty">—</span>
-          </div>
-          <div class="field-block sm"><label>Класс</label><div class="fake-input has-chevron">XSHE</div></div>
-          <div class="field-block sm"><label>Тип</label><div class="fake-input has-chevron">BUY</div></div>
-          <div class="field-block sm"><label>Акт. цена</label><div class="fake-input disabled">1.31700 ¥</div></div>
-        </div>
-      </div>
-
+      <div class="app-frame" data-demo="v4"></div>
       <div class="pros-cons">
         <div><strong>Плюсы</strong><ul>
-          <li>Строка остаётся плотной</li>
-          <li>Полное имя всегда видно (не в input)</li>
-          <li>Привычно трейдерам: сначала код</li>
+          <li>Не добавляем 7-ю колонку</li>
+          <li>Модалка идеальна для длинных имён</li>
         </ul></div>
         <div><strong>Минусы</strong><ul>
-          <li>Два визуальных элемента вместо одного</li>
-          <li>Нужно согласовать, что editable — код или имя</li>
+          <li>Лишний клик до полного списка</li>
+          <li>Выравнивание высоты с соседними полями</li>
         </ul></div>
       </div>
     </section>
 
-    <!-- E -->
-    <section class="card" data-variant="E">
-      <h2>E. Модальный выбор инструмента</h2>
-      <p class="card-desc">
-        В строке — компактный триггер (код или короткое имя). По клику — модалка/drawer
-        с поиском, таблицей и полными названиями. Лучший вариант при очень длинных именах
-        и большом справочнике.
-      </p>
-
-      <div class="form-shell">
-        <h3 class="form-title">Параметры заявки</h3>
-        <div class="form-row cramped">
-          <div class="field-block"><label>Договор</label><div class="fake-input has-chevron">Договор №1</div></div>
-          <div class="field-block instrument-slot grow-sm">
-            <label>Инструмент</label>
-            <button type="button" class="dd-trigger modal-trigger" id="openPickerModal">
-              <span class="dd-trigger-text is-placeholder" id="modalTriggerText">Выберите инструмент</span>
-              <svg class="dd-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
-            </button>
-          </div>
-          <div class="field-block sm"><label>Класс</label><div class="fake-input has-chevron">XSHE</div></div>
-          <div class="field-block sm"><label>Тип</label><div class="fake-input has-chevron">BUY</div></div>
-          <div class="field-block sm"><label>Акт. цена</label><div class="fake-input disabled">1.31700 ¥</div></div>
-        </div>
-      </div>
-
-      <div class="pros-cons">
-        <div><strong>Плюсы</strong><ul>
-          <li>Форма не раздувается</li>
-          <li>Максимум места для поиска и колонок</li>
-          <li>Хорошо для 500+ инструментов</li>
-        </ul></div>
-        <div><strong>Минусы</strong><ul>
-          <li>Лишний клик / контекст-свитч</li>
-          <li>Тяжелее в разработке</li>
-        </ul></div>
-      </div>
-    </section>
-
-    <!-- F -->
-    <section class="card" data-variant="F">
-      <h2>F. Перенос строки (wrap) на узкой ширине</h2>
-      <p class="card-desc">
-        На широком экране — одна строка с flex-приоритетом у инструмента.
-        Когда места мало — Инструмент переносится на вторую строку на 100% (как A, но адаптивно).
-      </p>
-
-      <div class="form-shell">
-        <h3 class="form-title">Параметры заявки <span class="hint-pill">resize / узкое окно</span></h3>
-        <div class="form-row wrap-demo">
-          <div class="field-block fixed-w"><label>Договор</label><div class="fake-input has-chevron">Договор №1</div></div>
-          <div class="field-block instrument-wrap">
-            <label>Инструмент</label>
-            <div class="dd" data-dd="wrap">
-              <button type="button" class="dd-trigger">
-                <span class="dd-trigger-text is-placeholder">Выберите инструмент</span>
-                <svg class="dd-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
-              </button>
-              <div class="dd-panel dd-panel-stretch" hidden>
-                <div class="dd-list"></div>
-              </div>
-            </div>
-          </div>
-          <div class="field-block fixed-sm"><label>Класс</label><div class="fake-input has-chevron">XSHE</div></div>
-          <div class="field-block fixed-sm"><label>Тип</label><div class="fake-input has-chevron">BUY</div></div>
-          <div class="field-block fixed-sm"><label>Акт. цена</label><div class="fake-input disabled">1.317 ¥</div></div>
-        </div>
-      </div>
-
-      <div class="pros-cons">
-        <div><strong>Плюсы</strong><ul>
-          <li>Один дизайн для desktop + узких панелей</li>
-          <li>Не жертвуем читаемостью на малых ширинах</li>
-        </ul></div>
-        <div><strong>Минусы</strong><ul>
-          <li>Высота формы «прыгает» при ресайзе</li>
-        </ul></div>
-      </div>
-    </section>
-
-    <!-- G -->
-    <section class="card" data-variant="G">
-      <h2>G. Двухстрочный триггер в узкой ячейке</h2>
-      <p class="card-desc">
-        Ячейка остаётся узкой по ширине, но выше: строка 1 — усечённое имя, строка 2 — ISIN целиком.
-        Меню — широкое двухстрочное.
-      </p>
-
-      <div class="form-shell">
-        <h3 class="form-title">Параметры заявки</h3>
-        <div class="form-row cramped align-end">
-          <div class="field-block"><label>Договор</label><div class="fake-input has-chevron">Договор №1</div></div>
-          <div class="field-block instrument-slot">
-            <label>Инструмент</label>
-            <div class="dd" data-dd="twoline">
-              <button type="button" class="dd-trigger tall-trigger">
-                <span class="dd-trigger-stack">
-                  <span class="dd-trigger-text is-placeholder">Выберите…</span>
-                  <span class="dd-trigger-sub">ISIN появится здесь</span>
-                </span>
-                <svg class="dd-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
-              </button>
-              <div class="dd-panel dd-panel-overflow" hidden>
-                <div class="dd-list"></div>
-              </div>
-            </div>
-          </div>
-          <div class="field-block sm"><label>Класс</label><div class="fake-input has-chevron">XSHE</div></div>
-          <div class="field-block sm"><label>Тип</label><div class="fake-input has-chevron">BUY</div></div>
-          <div class="field-block sm"><label>Акт. цена</label><div class="fake-input disabled">1.31700 ¥</div></div>
-        </div>
-      </div>
-
-      <div class="pros-cons">
-        <div><strong>Плюсы</strong><ul>
-          <li>Не расталкивает соседей по горизонтали</li>
-          <li>Код всегда читаем</li>
-        </ul></div>
-        <div><strong>Минусы</strong><ul>
-          <li>Ломает выравнивание высоты соседних полей</li>
-          <li>Длинное имя всё равно с «…»</li>
-        </ul></div>
-      </div>
-    </section>
-
-    <!-- H -->
-    <section class="card" data-variant="H">
-      <h2>H. Popover на ширину всей формы</h2>
-      <p class="card-desc">
-        Узкий триггер в строке. Меню позиционируется от левого края карточки формы
-        и тянется на всю её ширину — как «выпадающая таблица».
-      </p>
-
-      <div class="form-shell form-shell-relative" id="popoverForm">
-        <h3 class="form-title">Параметры заявки</h3>
-        <div class="form-row cramped">
-          <div class="field-block"><label>Договор</label><div class="fake-input has-chevron">Договор №1</div></div>
-          <div class="field-block instrument-slot">
-            <label>Инструмент</label>
-            <div class="dd" data-dd="popover">
-              <button type="button" class="dd-trigger narrow-trigger">
-                <span class="dd-trigger-text is-placeholder">Выберите…</span>
-                <svg class="dd-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
-              </button>
-            </div>
-          </div>
-          <div class="field-block sm"><label>Класс</label><div class="fake-input has-chevron">XSHE</div></div>
-          <div class="field-block sm"><label>Тип</label><div class="fake-input has-chevron">BUY</div></div>
-          <div class="field-block sm"><label>Акт. цена</label><div class="fake-input disabled">1.31700 ¥</div></div>
-        </div>
-        <div class="form-popover" id="formPopover" hidden>
-          <div class="dd-search-box">
-            <input type="search" class="dd-search-input" id="popoverSearch" placeholder="Поиск по названию или ISIN…" autocomplete="off" />
-          </div>
-          <div class="dd-table-head">
-            <span>Название</span><span>ISIN / код</span><span>Тип</span>
-          </div>
-          <div class="dd-list" id="popoverList"></div>
-        </div>
-      </div>
-
-      <div class="pros-cons">
-        <div><strong>Плюсы</strong><ul>
-          <li>Максимум ширины без модалки</li>
-          <li>Таблица с колонками удобна для сканирования</li>
-        </ul></div>
-        <div><strong>Минусы</strong><ul>
-          <li>Перекрывает поля ниже</li>
-          <li>Сложнее позиционирование и z-index</li>
-        </ul></div>
-      </div>
-    </section>
-
-    <!-- Summary -->
     <section class="card card-summary">
-      <h2>Что выбирать для вашей формы</h2>
+      <h2>Что брать в прод</h2>
       <div class="decision">
-        <div class="decision-item">
-          <strong>Если можно добавить строку</strong>
-          <span>→ <b>A</b> (инструмент на всю ширину) или <b>F</b> (то же адаптивно)</span>
-        </div>
-        <div class="decision-item">
-          <strong>Если строка священна и нельзя трогать сетку</strong>
-          <span>→ <b>D</b> (код в поле + имя рядом) или <b>E</b> (модалка)</span>
-        </div>
-        <div class="decision-item">
-          <strong>Быстрый патч без редизайна</strong>
-          <span>→ <b>B</b> / <b>H</b> (широкое меню), но выбранное имя в поле останется обрезанным</span>
-        </div>
         <div class="decision-item highlight">
-          <strong>Практичная связка в прод</strong>
-          <span>→ <b>A или D</b> для отображения + поиск + две строки в списке (как в варианте 4 с прошлой итерации)</span>
+          <strong>Если имя только показывают (подтягивается по коду)</strong>
+          <span>→ вариант <b>1</b>: вторая строка. Максимум ясности, минимум риска для сетки.</span>
+        </div>
+        <div class="decision-item">
+          <strong>Если имя нужно видеть в одном ряду и иногда выбирать</strong>
+          <span>→ вариант <b>2</b>: узкая колонка + широкий dropdown.</span>
+        </div>
+        <div class="decision-item">
+          <strong>Если слева вообще нельзя трогать</strong>
+          <span>→ вариант <b>3</b> (правый блок) или <b>4</b> (модалка).</span>
         </div>
       </div>
-      <p class="note">
-        Ключевой вывод: проблема «названия не помещаются» решается в первую очередь
-        <strong>layout’ом формы</strong>, а не только шириной выпадающего меню.
-      </p>
     </section>
   </main>
 
-  <!-- Modal picker -->
   <div class="modal-overlay" id="pickerModal" hidden>
     <div class="modal" role="dialog" aria-labelledby="pickerTitle">
       <div class="modal-head">
         <div>
           <h2 id="pickerTitle">Выбор инструмента</h2>
-          <p>Поиск по названию, ISIN и типу</p>
+          <p>Поиск по наименованию, коду и ISIN</p>
         </div>
         <button type="button" class="modal-close" id="closePickerModal" aria-label="Закрыть">×</button>
       </div>
       <div class="dd-search-box">
-        <input type="search" class="dd-search-input" id="modalSearch" placeholder="Например: газпром, RU000, ленэнерго…" autocomplete="off" />
+        <input type="search" class="dd-search-input" id="modalSearch" placeholder="Например: газпром, 159995, RU000…" autocomplete="off" />
       </div>
-      <div class="dd-table-head modal-head-cols">
-        <span>Название</span><span>ISIN / код</span><span>Тип</span>
+      <div class="dd-table-head">
+        <span>Наименование</span><span>Код</span><span>Класс</span>
       </div>
       <div class="modal-list" id="modalList"></div>
       <div class="modal-foot">
@@ -513,6 +159,6 @@
     </div>
   </div>
 
-  <script src="js/dropdown-research.js?v=20260727-2"></script>
+  <script src="js/dropdown-research.js?v=20260727-3"></script>
 </body>
 </html>
