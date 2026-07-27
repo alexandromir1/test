@@ -275,30 +275,30 @@
   }
 
   function indexRow(value, pct, readonly) {
-    const pctVal = pct != null ? pct + "%" : "";
+    const pctVal = pct != null ? String(pct).replace(/%/g, "") + "%" : "";
     const dis = readonly ? " disabled" : "";
     const dcls = readonly ? " disabled" : "";
-    const hideSelect = readonly ? " hidden" : "";
+    const hideActions = readonly ? " hidden" : "";
     return `
       <div class="item-row" data-kind="index">
         <div class="field index-field has-ext-label">
           <span class="field-ext-label">Индекс</span>
           <div class="field-box">
             <button type="button" class="field-control${dcls}"${dis}><span class="field-value${value ? "" : " placeholder"}">${value || ""}</span></button>
-            <span class="field-chevron select-icon${hideSelect}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></span>
+            <span class="field-chevron"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></span>
             <div class="dropdown">${buildDropdownItems(INDEXES, value)}</div>
           </div>
         </div>
         <div class="field pct-field has-ext-label">
           <span class="field-ext-label">Процент</span>
           <div class="field-box">
-            <input class="field-control pct-input" type="text" value="${pctVal}"${dis} />
-            <button type="button" class="pct-clear btn-clear select-icon${hideSelect}" title="Очистить процент" aria-label="Очистить процент"${dis}>
+            <input class="field-control pct-input" type="text" inputmode="decimal" value="${pctVal}"${dis} />
+            <button type="button" class="pct-clear btn-clear${hideActions}" title="Очистить процент" aria-label="Очистить процент"${dis}>
               <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
             </button>
           </div>
         </div>
-        <div class="row-actions select-icon${hideSelect}">
+        <div class="row-actions${hideActions}">
           <button type="button" class="icon-btn btn-remove" title="Удалить" aria-label="Удалить"${dis}>
             <svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
           </button>
@@ -307,30 +307,30 @@
   }
 
   function assetRow(value, pct, readonly) {
-    const pctVal = pct != null ? pct + "%" : "";
+    const pctVal = pct != null ? String(pct).replace(/%/g, "") + "%" : "";
     const dis = readonly ? " disabled" : "";
     const dcls = readonly ? " disabled" : "";
-    const hideSelect = readonly ? " hidden" : "";
+    const hideActions = readonly ? " hidden" : "";
     return `
       <div class="item-row" data-kind="asset">
         <div class="field asset-field has-ext-label">
           <span class="field-ext-label">Актив</span>
           <div class="field-box">
             <button type="button" class="field-control${dcls}"${dis}><span class="field-value${value ? "" : " placeholder"}">${value || ""}</span></button>
-            <span class="field-chevron select-icon${hideSelect}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></span>
+            <span class="field-chevron"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></span>
             <div class="dropdown">${buildDropdownItems(ASSETS, value)}</div>
           </div>
         </div>
         <div class="field pct-field has-ext-label">
           <span class="field-ext-label">Процент</span>
           <div class="field-box">
-            <input class="field-control pct-input" type="text" value="${pctVal}"${dis} />
-            <button type="button" class="pct-clear btn-clear select-icon${hideSelect}" title="Очистить процент" aria-label="Очистить процент"${dis}>
+            <input class="field-control pct-input" type="text" inputmode="decimal" value="${pctVal}"${dis} />
+            <button type="button" class="pct-clear btn-clear${hideActions}" title="Очистить процент" aria-label="Очистить процент"${dis}>
               <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
             </button>
           </div>
         </div>
-        <div class="row-actions select-icon${hideSelect}">
+        <div class="row-actions${hideActions}">
           <button type="button" class="icon-btn btn-remove" title="Удалить" aria-label="Удалить"${dis}>
             <svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
           </button>
@@ -466,19 +466,46 @@
     if (!root) return;
     $$(".field-control, .pct-input, .btn-remove, .btn-clear", root).forEach((el) => {
       el.disabled = !editable;
-      if (el.matches("button.field-control") || el.matches("button.icon-btn")) {
+      if (el.matches("button.field-control") || el.matches("button.icon-btn") || el.matches("button.pct-clear")) {
         el.classList.toggle("disabled", !editable);
       }
     });
     $$(".add-link", root).forEach((el) => el.classList.toggle("hidden", !editable));
-    // Значки выбора (шеврон, очистить, удалить) — только в режиме создания
-    $$(".select-icon", root).forEach((el) => el.classList.toggle("hidden", !editable));
+    // Крестик процента и удаление строки — только в режиме создания; шевроны остаются
+    $$(".pct-clear, .row-actions", root).forEach((el) => el.classList.toggle("hidden", !editable));
+  }
+
+  function normalizePctInput(input) {
+    const raw = String(input.value || "");
+    const num = raw.replace(/%/g, "").replace(/[^\d.,]/g, "").replace(",", ".");
+    if (!num) {
+      input.value = "";
+      return;
+    }
+    // оставляем только валидное число + %
+    const cleaned = num.replace(/^(\d+)(?:\.(\d*))?.*$/, (_, a, b) => (b != null && b !== "" ? `${a}.${b}` : a));
+    input.value = cleaned + "%";
+    // курсор перед %
+    const pos = cleaned.length;
+    try {
+      input.setSelectionRange(pos, pos);
+    } catch (_) {}
   }
 
   function bindRowList(container) {
     if (!container) return;
     if (container.dataset.bound) {
       $$(".field", container).forEach(initDropdown);
+      $$(".pct-input", container).forEach((inp) => {
+        if (!inp.dataset.pctBound) {
+          inp.dataset.pctBound = "1";
+          inp.addEventListener("input", () => {
+            normalizePctInput(inp);
+            refreshAll();
+          });
+          inp.addEventListener("blur", () => normalizePctInput(inp));
+        }
+      });
       return;
     }
     container.dataset.bound = "1";
@@ -498,8 +525,14 @@
       }
     });
     container.addEventListener("input", (e) => {
-      if (e.target.classList.contains("pct-input")) refreshAll();
+      if (e.target.classList.contains("pct-input")) {
+        normalizePctInput(e.target);
+        refreshAll();
+      }
     });
+    container.addEventListener("blur", (e) => {
+      if (e.target.classList.contains("pct-input")) normalizePctInput(e.target);
+    }, true);
   }
 
   function refreshAll() {

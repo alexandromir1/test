@@ -440,6 +440,21 @@ a {
   opacity: 1;
   cursor: default;
   pointer-events: none;
+  color: var(--text-secondary);
+}
+
+.field-control:disabled .field-value,
+.field-control.disabled .field-value {
+  color: var(--text-secondary);
+}
+
+.field:has(.field-control:disabled) .field-chevron,
+.field:has(.field-control.disabled) .field-chevron,
+.field-box:has(.field-control:disabled) .field-chevron,
+.field-box:has(.field-control.disabled) .field-chevron {
+  color: #b0b0b0;
+  pointer-events: none;
+  opacity: 1;
 }
 
 .field-floating-label {
@@ -720,6 +735,7 @@ a {
   cursor: pointer;
   border-radius: 4px;
   padding: 0;
+  z-index: 2;
 }
 
 .pct-clear:hover:not(:disabled) {
@@ -727,6 +743,7 @@ a {
   color: var(--text);
 }
 
+.pct-clear.hidden,
 .pct-clear:disabled {
   display: none;
 }
