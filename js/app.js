@@ -111,62 +111,50 @@
       .join("");
   }
 
-  function indexRow(value, pct, readonly) {
+  function indexRow(value, pct) {
     const pctVal = pct != null ? pct + "%" : "";
-    const dis = readonly ? " disabled" : "";
-    const dcls = readonly ? " disabled" : "";
     return `
       <div class="item-row" data-kind="index">
-        <div class="field index-field has-ext-label">
-          <span class="field-ext-label">Индекс</span>
-          <div class="field-box">
-            <button type="button" class="field-control${dcls}"${dis}><span class="field-value${value ? "" : " placeholder"}">${value || ""}</span></button>
-            <span class="field-chevron"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></span>
-            <div class="dropdown">${buildDropdownItems(INDEXES, value)}</div>
-          </div>
+        <div class="field index-field">
+          <span class="field-floating-label">Индекс</span>
+          <button type="button" class="field-control"><span class="field-value${value ? "" : " placeholder"}">${value || ""}</span></button>
+          <span class="field-chevron"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></span>
+          <div class="dropdown">${buildDropdownItems(INDEXES, value)}</div>
         </div>
-        <div class="field pct-field has-ext-label">
-          <span class="field-ext-label">Процент</span>
-          <div class="field-box">
-            <input class="field-control pct-input" type="text" value="${pctVal}"${dis} />
-          </div>
+        <div class="field pct-field">
+          <span class="field-floating-label">Процент</span>
+          <input class="field-control pct-input" type="text" value="${pctVal}" placeholder="" />
         </div>
         <div class="row-actions">
-          <button type="button" class="icon-btn btn-clear" title="Очистить" aria-label="Очистить"${dis}>
+          <button type="button" class="icon-btn btn-clear" title="Очистить" aria-label="Очистить">
             <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
           </button>
-          <button type="button" class="icon-btn btn-remove" title="Удалить" aria-label="Удалить"${dis}>
+          <button type="button" class="icon-btn btn-remove" title="Удалить" aria-label="Удалить">
             <svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
           </button>
         </div>
       </div>`;
   }
 
-  function assetRow(value, pct, readonly) {
+  function assetRow(value, pct) {
     const pctVal = pct != null ? pct + "%" : "";
-    const dis = readonly ? " disabled" : "";
-    const dcls = readonly ? " disabled" : "";
     return `
       <div class="item-row" data-kind="asset">
-        <div class="field asset-field has-ext-label">
-          <span class="field-ext-label">Актив</span>
-          <div class="field-box">
-            <button type="button" class="field-control${dcls}"${dis}><span class="field-value${value ? "" : " placeholder"}">${value || ""}</span></button>
-            <span class="field-chevron"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></span>
-            <div class="dropdown">${buildDropdownItems(ASSETS, value)}</div>
-          </div>
+        <div class="field asset-field">
+          <span class="field-floating-label">Актив</span>
+          <button type="button" class="field-control"><span class="field-value${value ? "" : " placeholder"}">${value || ""}</span></button>
+          <span class="field-chevron"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></span>
+          <div class="dropdown">${buildDropdownItems(ASSETS, value)}</div>
         </div>
-        <div class="field pct-field has-ext-label">
-          <span class="field-ext-label">Процент</span>
-          <div class="field-box">
-            <input class="field-control pct-input" type="text" value="${pctVal}"${dis} />
-          </div>
+        <div class="field pct-field">
+          <span class="field-floating-label">Процент</span>
+          <input class="field-control pct-input" type="text" value="${pctVal}" />
         </div>
         <div class="row-actions">
-          <button type="button" class="icon-btn btn-clear" title="Очистить" aria-label="Очистить"${dis}>
+          <button type="button" class="icon-btn btn-clear" title="Очистить" aria-label="Очистить">
             <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
           </button>
-          <button type="button" class="icon-btn btn-remove" title="Удалить" aria-label="Удалить"${dis}>
+          <button type="button" class="icon-btn btn-remove" title="Удалить" aria-label="Удалить">
             <svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
           </button>
         </div>
@@ -302,22 +290,13 @@
   function checkMatch() {
     if (!$("#createFormula")?.checked) {
       showMatchBanner(null);
+      $("#matchAnnotation")?.classList.add("hidden");
       return;
     }
     const found = findMatchingFormula();
     showMatchBanner(found);
-  }
-
-  function setRowsEditable(editable) {
-    const root = $("#createBlock");
-    if (!root) return;
-    $$(".field-control, .pct-input, .btn-remove, .btn-clear", root).forEach((el) => {
-      el.disabled = !editable;
-      if (el.matches("button.field-control") || el.matches("button.icon-btn")) {
-        el.classList.toggle("disabled", !editable);
-      }
-    });
-    $$(".add-link", root).forEach((el) => el.classList.toggle("hidden", !editable));
+    const ann = $("#matchAnnotation");
+    if (ann) ann.classList.toggle("hidden", !found);
   }
 
   function bindRowList(container) {
@@ -377,20 +356,19 @@
     const root = $("#benchmarkForm");
     if (!root) return;
     root.classList.toggle("is-view", on);
-    setRowsEditable(!on && !!$("#createFormula")?.checked);
-    const formulaControl = $("#formulaField .field-control");
-    if (formulaControl && on) {
-      formulaControl.disabled = false;
-      formulaControl.classList.remove("disabled");
-    }
-    const cb = $("#createFormula");
-    if (cb) cb.disabled = false;
+    $$(".field-control, .pct-input, .checkbox-row input, .btn-remove, .btn-clear", root).forEach((el) => {
+      el.disabled = on;
+      if (el.matches("button.field-control")) el.classList.toggle("disabled", on);
+    });
+    $$(".add-link", root).forEach((el) => el.classList.toggle("hidden", on));
+    $("#viewAnnotation")?.classList.toggle("hidden", !on);
     updateSaveButton();
   }
 
   function setCreateFormula(on) {
     const createBlock = $("#createBlock");
     const formulaField = $("#formulaField");
+    if (createBlock) createBlock.classList.toggle("hidden", !on);
     if (formulaField) {
       const control = $(".field-control", formulaField);
       if (control) {
@@ -404,19 +382,10 @@
         val.textContent = "";
         val.classList.add("placeholder");
       }
-      if (createBlock) createBlock.classList.remove("hidden");
-      setRowsEditable(true);
-      showMatchBanner(null);
     } else {
       showMatchBanner(null);
-      const hasFormula = !!($("#formulaValue")?.textContent || "").trim();
-      if (createBlock) {
-        createBlock.classList.toggle("hidden", !hasFormula && $$(".item-row").length === 0);
-      }
-      setRowsEditable(false);
+      $("#matchAnnotation")?.classList.add("hidden");
     }
-    const root = $("#benchmarkForm");
-    if (root) root.classList.toggle("is-view", !on && !!($("#formulaValue")?.textContent || "").trim());
     refreshAll();
   }
 
@@ -437,13 +406,13 @@
       .map(
         (p) => `
       <div class="modal-row">
-        <div class="field has-ext-label">
-          <span class="field-ext-label">Индекс</span>
-          <div class="field-box"><div class="field-control disabled"><span class="field-value">${p.name}</span></div></div>
+        <div class="field">
+          <span class="field-floating-label">Индекс</span>
+          <div class="field-control disabled"><span class="field-value">${p.name}</span></div>
         </div>
-        <div class="field pct-field has-ext-label">
-          <span class="field-ext-label">Процент</span>
-          <div class="field-box"><div class="field-control disabled"><span class="field-value">${p.pct}</span></div></div>
+        <div class="field pct-field">
+          <span class="field-floating-label">Процент</span>
+          <div class="field-control disabled"><span class="field-value">${p.pct}</span></div>
         </div>
       </div>`
       )
@@ -452,13 +421,13 @@
       .map(
         (p) => `
       <div class="modal-row">
-        <div class="field has-ext-label">
-          <span class="field-ext-label">Актив</span>
-          <div class="field-box"><div class="field-control disabled"><span class="field-value">${p.name}</span></div></div>
+        <div class="field">
+          <span class="field-floating-label">Актив</span>
+          <div class="field-control disabled"><span class="field-value">${p.name}</span></div>
         </div>
-        <div class="field pct-field has-ext-label">
-          <span class="field-ext-label">Процент</span>
-          <div class="field-box"><div class="field-control disabled"><span class="field-value">${p.pct}</span></div></div>
+        <div class="field pct-field">
+          <span class="field-floating-label">Процент</span>
+          <div class="field-control disabled"><span class="field-value">${p.pct}</span></div>
         </div>
       </div>`
       )
@@ -474,20 +443,31 @@
   function applyMatchedFormula(name) {
     const f = KNOWN_FORMULAS.find((x) => x.name === name) || KNOWN_FORMULAS[0];
     $("#createFormula").checked = false;
+    setCreateFormula(false);
     $("#formulaValue").textContent = f.name;
     $("#formulaValue").classList.remove("placeholder");
     const indexes = f.parts.filter((p) => p.kind === "index");
     const assets = f.parts.filter((p) => p.kind === "asset");
-    resetLists();
-    $("#indexesList").innerHTML = indexes.map((p) => indexRow(p.name, p.pct, true)).join("");
-    $("#assetsList").innerHTML = assets.map((p) => assetRow(p.name, p.pct, true)).join("");
+    $("#indexesList").innerHTML = indexes.map((p) => indexRow(p.name, p.pct)).join("");
+    $("#assetsList").innerHTML = assets.map((p) => assetRow(p.name, p.pct)).join("");
     $("#createBlock").classList.remove("hidden");
+    $$("#createBlock .add-link").forEach((el) => el.classList.add("hidden"));
+    // rebind
+    delete $("#indexesList").dataset.bound;
+    delete $("#assetsList").dataset.bound;
     bindRowList($("#indexesList"));
     bindRowList($("#assetsList"));
     matchLocked = false;
     showMatchBanner(null);
-    setCreateFormula(false);
-    setRowsEditable(false);
+    $("#matchAnnotation")?.classList.add("hidden");
+    setViewMode(false);
+    // after apply — show as selected ready formula with breakdown (editable off for rows like view of ready)
+    $$("#indexesList .field-control, #indexesList .pct-input, #indexesList .icon-btn, #assetsList .field-control, #assetsList .pct-input, #assetsList .icon-btn").forEach(
+      (el) => {
+        el.disabled = true;
+        el.classList?.add?.("disabled");
+      }
+    );
     refreshAll();
     closeModal();
     toast("Формула применена");
@@ -509,6 +489,8 @@
   function applyPreset(name) {
     matchLocked = false;
     closeModal();
+    $("#matchAnnotation")?.classList.add("hidden");
+    $("#viewAnnotation")?.classList.add("hidden");
     $("#tooltipFormula")?.classList.remove("show");
     showMatchBanner(null);
 
@@ -572,6 +554,7 @@
       $("#freqValue").textContent = "Раз в месяц";
       $("#freqValue").classList.remove("placeholder");
       refreshAll();
+      $("#matchAnnotation")?.classList.remove("hidden");
     } else if (name === "overfill") {
       $("#createFormula").checked = true;
       setCreateFormula(true);
@@ -589,19 +572,19 @@
       updateSaveButton();
     } else if (name === "view") {
       $("#createFormula").checked = false;
+      setCreateFormula(false);
       $("#formulaValue").textContent = "Мосбиржа_60_РТС_20_Золото_20";
       $("#formulaValue").classList.remove("placeholder");
       $("#freqValue").textContent = "Раз в месяц";
       $("#freqValue").classList.remove("placeholder");
       resetLists();
-      $("#indexesList").innerHTML = indexRow("Мосбиржа", 60, true) + indexRow("РТС", 20, true);
-      $("#assetsList").innerHTML = assetRow("Золото", 20, true);
+      $("#indexesList").innerHTML = indexRow("Мосбиржа", 60) + indexRow("РТС", 20);
+      $("#assetsList").innerHTML = assetRow("Золото", 20);
       $("#createBlock").classList.remove("hidden");
       bindRowList($("#indexesList"));
       bindRowList($("#assetsList"));
-      setCreateFormula(false);
-      setRowsEditable(false);
       refreshAll();
+      setViewMode(true);
     } else if (name === "modal") {
       applyPreset("match");
       openModal("Мосбиржа_60_РТС_20_Золото_20");
@@ -622,19 +605,10 @@
     const createCb = $("#createFormula");
     if (createCb) {
       createCb.addEventListener("change", () => {
-        if (createCb.checked) {
+        setCreateFormula(createCb.checked);
+        if (!createCb.checked) {
           resetLists();
-          setCreateFormula(true);
-          $("#indexesList").innerHTML = indexRow("", null);
-          bindRowList($("#indexesList"));
-          bindRowList($("#assetsList"));
-          refreshAll();
-        } else {
-          setCreateFormula(false);
-          resetLists();
-          $("#createBlock").classList.add("hidden");
           $("#statusCard").classList.add("hidden");
-          updateSaveButton();
         }
       });
     }
@@ -662,22 +636,27 @@
       const f = KNOWN_FORMULAS.find((x) => x.name === v);
       if (f) {
         $("#createFormula").checked = false;
-        $("#formulaValue").textContent = f.name;
-        $("#formulaValue").classList.remove("placeholder");
-        resetLists();
+        setCreateFormula(false);
         $("#indexesList").innerHTML = f.parts
           .filter((p) => p.kind === "index")
-          .map((p) => indexRow(p.name, p.pct, true))
+          .map((p) => indexRow(p.name, p.pct))
           .join("");
         $("#assetsList").innerHTML = f.parts
           .filter((p) => p.kind === "asset")
-          .map((p) => assetRow(p.name, p.pct, true))
+          .map((p) => assetRow(p.name, p.pct))
           .join("");
         $("#createBlock").classList.remove("hidden");
+        delete $("#indexesList").dataset.bound;
+        delete $("#assetsList").dataset.bound;
         bindRowList($("#indexesList"));
         bindRowList($("#assetsList"));
-        setCreateFormula(false);
-        setRowsEditable(false);
+        $$("#createBlock .add-link").forEach((el) => el.classList.add("hidden"));
+        $$("#indexesList .field-control, #indexesList .pct-input, #indexesList .icon-btn, #assetsList .field-control, #assetsList .pct-input, #assetsList .icon-btn").forEach(
+          (el) => {
+            el.disabled = true;
+            el.classList?.add?.("disabled");
+          }
+        );
         refreshAll();
       }
     });
