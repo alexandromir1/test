@@ -640,7 +640,7 @@
         </div>
         <div class="field pct-field has-ext-label">
           <span class="field-ext-label">Процент</span>
-          <div class="field-box"><div class="field-control disabled"><span class="field-value">${p.pct}</span></div></div>
+          <div class="field-box"><div class="field-control disabled"><span class="field-value">${p.pct}%</span></div></div>
         </div>
       </div>`
       )
@@ -655,7 +655,7 @@
         </div>
         <div class="field pct-field has-ext-label">
           <span class="field-ext-label">Процент</span>
-          <div class="field-box"><div class="field-control disabled"><span class="field-value">${p.pct}</span></div></div>
+          <div class="field-box"><div class="field-control disabled"><span class="field-value">${p.pct}%</span></div></div>
         </div>
       </div>`
       )
