@@ -11,14 +11,40 @@
     "Раз в год",
   ];
 
-  const BENCHMARKS = [
-    "Мосбиржа_60_РТС_20_Золото_20",
-    "Мосбиржа_100",
-    "РТС_50_Золото_50",
-    "Мосбиржа_40_РТС_40_Золото_20",
+  const INDEXES = [
+    "Мосбиржа",
+    "РТС",
+    "IMOEX",
+    "RGBI",
+    "MOEX Blue Chip",
+    "RTS Standard",
+    "Индекс ММВБ-10",
+    "Индекс гособлигаций",
+    "Индекс корп. облигаций",
+    "Индекс широкого рынка",
+    "Индекс нефти и газа",
+    "Индекс металлов и добычи",
+    "Индекс финансов",
+    "Индекс потреб. сектора",
+    "Индекс телекоммуникаций",
+    "Индекс электроэнергетики",
+    "Индекс транспорта",
+    "Индекс недвижимости",
+    "Индекс инноваций",
+    "Индекс дивидендных акций",
   ];
 
-  // Known formulas: order-independent match by name+weight
+  const ASSETS = [
+    "Золото",
+    "Серебро",
+    "Нефть Brent",
+    "USD/RUB",
+    "Платина",
+    "Палладий",
+    "Газ Henry Hub",
+    "EUR/RUB",
+  ];
+
   const KNOWN_FORMULAS = [
     {
       name: "Мосбиржа_60_РТС_20_Золото_20",
@@ -28,12 +54,148 @@
         { kind: "asset", name: "Золото", pct: 20 },
       ],
     },
+    {
+      name: "Мосбиржа_100",
+      parts: [{ kind: "index", name: "Мосбиржа", pct: 100 }],
+    },
+    {
+      name: "РТС_50_Золото_50",
+      parts: [
+        { kind: "index", name: "РТС", pct: 50 },
+        { kind: "asset", name: "Золото", pct: 50 },
+      ],
+    },
+    {
+      name: "Мосбиржа_40_РТС_40_Золото_20",
+      parts: [
+        { kind: "index", name: "Мосбиржа", pct: 40 },
+        { kind: "index", name: "РТС", pct: 40 },
+        { kind: "asset", name: "Золото", pct: 20 },
+      ],
+    },
+    {
+      name: "IMOEX_70_Золото_30",
+      parts: [
+        { kind: "index", name: "IMOEX", pct: 70 },
+        { kind: "asset", name: "Золото", pct: 30 },
+      ],
+    },
+    {
+      name: "RGBI_80_Серебро_20",
+      parts: [
+        { kind: "index", name: "RGBI", pct: 80 },
+        { kind: "asset", name: "Серебро", pct: 20 },
+      ],
+    },
+    {
+      name: "Мосбиржа_50_Нефть_30_USD_20",
+      parts: [
+        { kind: "index", name: "Мосбиржа", pct: 50 },
+        { kind: "asset", name: "Нефть Brent", pct: 30 },
+        { kind: "asset", name: "USD/RUB", pct: 20 },
+      ],
+    },
+    {
+      name: "РТС_60_Мосбиржа_40",
+      parts: [
+        { kind: "index", name: "РТС", pct: 60 },
+        { kind: "index", name: "Мосбиржа", pct: 40 },
+      ],
+    },
+    {
+      name: "BlueChip_70_Золото_30",
+      parts: [
+        { kind: "index", name: "MOEX Blue Chip", pct: 70 },
+        { kind: "asset", name: "Золото", pct: 30 },
+      ],
+    },
+    {
+      name: "Облигации_60_Мосбиржа_40",
+      parts: [
+        { kind: "index", name: "Индекс гособлигаций", pct: 60 },
+        { kind: "index", name: "Мосбиржа", pct: 40 },
+      ],
+    },
+    {
+      name: "Нефтегаз_50_Металлы_30_Золото_20",
+      parts: [
+        { kind: "index", name: "Индекс нефти и газа", pct: 50 },
+        { kind: "index", name: "Индекс металлов и добычи", pct: 30 },
+        { kind: "asset", name: "Золото", pct: 20 },
+      ],
+    },
+    {
+      name: "Финансы_40_Потреб_30_Телеком_30",
+      parts: [
+        { kind: "index", name: "Индекс финансов", pct: 40 },
+        { kind: "index", name: "Индекс потреб. сектора", pct: 30 },
+        { kind: "index", name: "Индекс телекоммуникаций", pct: 30 },
+      ],
+    },
+    {
+      name: "Широкий_рынок_80_Золото_20",
+      parts: [
+        { kind: "index", name: "Индекс широкого рынка", pct: 80 },
+        { kind: "asset", name: "Золото", pct: 20 },
+      ],
+    },
+    {
+      name: "Дивидендный_70_Облигации_30",
+      parts: [
+        { kind: "index", name: "Индекс дивидендных акций", pct: 70 },
+        { kind: "index", name: "Индекс корп. облигаций", pct: 30 },
+      ],
+    },
+    {
+      name: "Инновации_50_IMOEX_50",
+      parts: [
+        { kind: "index", name: "Индекс инноваций", pct: 50 },
+        { kind: "index", name: "IMOEX", pct: 50 },
+      ],
+    },
+    {
+      name: "Энергетика_40_Транспорт_30_Золото_30",
+      parts: [
+        { kind: "index", name: "Индекс электроэнергетики", pct: 40 },
+        { kind: "index", name: "Индекс транспорта", pct: 30 },
+        { kind: "asset", name: "Золото", pct: 30 },
+      ],
+    },
+    {
+      name: "Недвижимость_50_RGBI_50",
+      parts: [
+        { kind: "index", name: "Индекс недвижимости", pct: 50 },
+        { kind: "index", name: "RGBI", pct: 50 },
+      ],
+    },
+    {
+      name: "Мосбиржа_30_РТС_30_Золото_20_Серебро_20",
+      parts: [
+        { kind: "index", name: "Мосбиржа", pct: 30 },
+        { kind: "index", name: "РТС", pct: 30 },
+        { kind: "asset", name: "Золото", pct: 20 },
+        { kind: "asset", name: "Серебро", pct: 20 },
+      ],
+    },
+    {
+      name: "Консервативный_RGBI_70_Золото_30",
+      parts: [
+        { kind: "index", name: "RGBI", pct: 70 },
+        { kind: "asset", name: "Золото", pct: 30 },
+      ],
+    },
+    {
+      name: "Агрессивный_РТС_80_Нефть_20",
+      parts: [
+        { kind: "index", name: "РТС", pct: 80 },
+        { kind: "asset", name: "Нефть Brent", pct: 20 },
+      ],
+    },
   ];
 
-  const INDEXES = ["Мосбиржа", "РТС", "IMOEX", "RGBI"];
-  const ASSETS = ["Золото", "Серебро", "Нефть Brent", "USD/RUB"];
+  const BENCHMARKS = KNOWN_FORMULAS.map((f) => f.name);
 
-  let matchLocked = false; // save disabled when match found until applied/dismissed
+  let matchLocked = false;
 
   function $(sel, root) {
     return (root || document).querySelector(sel);
@@ -95,6 +257,7 @@
         })
       );
       checkMatch();
+      updateSaveButton();
     });
   }
 
@@ -111,50 +274,64 @@
       .join("");
   }
 
-  function indexRow(value, pct) {
+  function indexRow(value, pct, readonly) {
     const pctVal = pct != null ? pct + "%" : "";
+    const dis = readonly ? " disabled" : "";
+    const dcls = readonly ? " disabled" : "";
+    const hideSelect = readonly ? " hidden" : "";
     return `
       <div class="item-row" data-kind="index">
-        <div class="field index-field">
-          <span class="field-floating-label">Индекс</span>
-          <button type="button" class="field-control"><span class="field-value${value ? "" : " placeholder"}">${value || ""}</span></button>
-          <span class="field-chevron"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></span>
-          <div class="dropdown">${buildDropdownItems(INDEXES, value)}</div>
+        <div class="field index-field has-ext-label">
+          <span class="field-ext-label">Индекс</span>
+          <div class="field-box">
+            <button type="button" class="field-control${dcls}"${dis}><span class="field-value${value ? "" : " placeholder"}">${value || ""}</span></button>
+            <span class="field-chevron select-icon${hideSelect}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></span>
+            <div class="dropdown">${buildDropdownItems(INDEXES, value)}</div>
+          </div>
         </div>
-        <div class="field pct-field">
-          <span class="field-floating-label">Процент</span>
-          <input class="field-control pct-input" type="text" value="${pctVal}" placeholder="" />
+        <div class="field pct-field has-ext-label">
+          <span class="field-ext-label">Процент</span>
+          <div class="field-box">
+            <input class="field-control pct-input" type="text" value="${pctVal}"${dis} />
+          </div>
         </div>
-        <div class="row-actions">
-          <button type="button" class="icon-btn btn-clear" title="Очистить" aria-label="Очистить">
+        <div class="row-actions select-icon${hideSelect}">
+          <button type="button" class="icon-btn btn-clear" title="Очистить" aria-label="Очистить"${dis}>
             <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
           </button>
-          <button type="button" class="icon-btn btn-remove" title="Удалить" aria-label="Удалить">
+          <button type="button" class="icon-btn btn-remove" title="Удалить" aria-label="Удалить"${dis}>
             <svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
           </button>
         </div>
       </div>`;
   }
 
-  function assetRow(value, pct) {
+  function assetRow(value, pct, readonly) {
     const pctVal = pct != null ? pct + "%" : "";
+    const dis = readonly ? " disabled" : "";
+    const dcls = readonly ? " disabled" : "";
+    const hideSelect = readonly ? " hidden" : "";
     return `
       <div class="item-row" data-kind="asset">
-        <div class="field asset-field">
-          <span class="field-floating-label">Актив</span>
-          <button type="button" class="field-control"><span class="field-value${value ? "" : " placeholder"}">${value || ""}</span></button>
-          <span class="field-chevron"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></span>
-          <div class="dropdown">${buildDropdownItems(ASSETS, value)}</div>
+        <div class="field asset-field has-ext-label">
+          <span class="field-ext-label">Актив</span>
+          <div class="field-box">
+            <button type="button" class="field-control${dcls}"${dis}><span class="field-value${value ? "" : " placeholder"}">${value || ""}</span></button>
+            <span class="field-chevron select-icon${hideSelect}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></span>
+            <div class="dropdown">${buildDropdownItems(ASSETS, value)}</div>
+          </div>
         </div>
-        <div class="field pct-field">
-          <span class="field-floating-label">Процент</span>
-          <input class="field-control pct-input" type="text" value="${pctVal}" />
+        <div class="field pct-field has-ext-label">
+          <span class="field-ext-label">Процент</span>
+          <div class="field-box">
+            <input class="field-control pct-input" type="text" value="${pctVal}"${dis} />
+          </div>
         </div>
-        <div class="row-actions">
-          <button type="button" class="icon-btn btn-clear" title="Очистить" aria-label="Очистить">
+        <div class="row-actions select-icon${hideSelect}">
+          <button type="button" class="icon-btn btn-clear" title="Очистить" aria-label="Очистить"${dis}>
             <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
           </button>
-          <button type="button" class="icon-btn btn-remove" title="Удалить" aria-label="Удалить">
+          <button type="button" class="icon-btn btn-remove" title="Удалить" aria-label="Удалить"${dis}>
             <svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
           </button>
         </div>
@@ -245,23 +422,12 @@
     const createOn = $("#createFormula")?.checked;
     const freq = ($("#freqValue")?.textContent || "").trim();
     const formula = ($("#formulaValue")?.textContent || "").trim();
-    const view = $("#benchmarkForm")?.classList.contains("is-view");
 
     let ok = false;
-    if (view) {
-      ok = false; // disabled in view on some mocks — keep enabled yellow in view for apply flow; actually view shows yellow save
-      ok = true;
-    } else if (createOn) {
+    if (createOn) {
       ok = sum === 100 && !!freq && !matchLocked;
     } else {
       ok = !!formula && !!freq;
-    }
-
-    // In view mode keep button enabled visually (as on screenshot)
-    if (view) {
-      btn.disabled = false;
-      btn.classList.remove("disabled");
-      return;
     }
 
     btn.disabled = !ok;
@@ -290,13 +456,23 @@
   function checkMatch() {
     if (!$("#createFormula")?.checked) {
       showMatchBanner(null);
-      $("#matchAnnotation")?.classList.add("hidden");
       return;
     }
-    const found = findMatchingFormula();
-    showMatchBanner(found);
-    const ann = $("#matchAnnotation");
-    if (ann) ann.classList.toggle("hidden", !found);
+    showMatchBanner(findMatchingFormula());
+  }
+
+  function setRowsEditable(editable) {
+    const root = $("#createBlock");
+    if (!root) return;
+    $$(".field-control, .pct-input, .btn-remove, .btn-clear", root).forEach((el) => {
+      el.disabled = !editable;
+      if (el.matches("button.field-control") || el.matches("button.icon-btn")) {
+        el.classList.toggle("disabled", !editable);
+      }
+    });
+    $$(".add-link", root).forEach((el) => el.classList.toggle("hidden", !editable));
+    // Значки выбора (шеврон, очистить, удалить) — только в режиме создания
+    $$(".select-icon", root).forEach((el) => el.classList.toggle("hidden", !editable));
   }
 
   function bindRowList(container) {
@@ -352,23 +528,25 @@
     }
   }
 
-  function setViewMode(on) {
-    const root = $("#benchmarkForm");
-    if (!root) return;
-    root.classList.toggle("is-view", on);
-    $$(".field-control, .pct-input, .checkbox-row input, .btn-remove, .btn-clear", root).forEach((el) => {
-      el.disabled = on;
-      if (el.matches("button.field-control")) el.classList.toggle("disabled", on);
-    });
-    $$(".add-link", root).forEach((el) => el.classList.toggle("hidden", on));
-    $("#viewAnnotation")?.classList.toggle("hidden", !on);
-    updateSaveButton();
+  function loadFormulaParts(f, readonly) {
+    const indexes = f.parts.filter((p) => p.kind === "index");
+    const assets = f.parts.filter((p) => p.kind === "asset");
+    resetLists();
+    $("#indexesList").innerHTML = indexes.map((p) => indexRow(p.name, p.pct, readonly)).join("");
+    $("#assetsList").innerHTML = assets.map((p) => assetRow(p.name, p.pct, readonly)).join("");
+    $("#createBlock").classList.remove("hidden");
+    bindRowList($("#indexesList"));
+    bindRowList($("#assetsList"));
+    setRowsEditable(!readonly);
+    refreshAll();
   }
 
-  function setCreateFormula(on) {
+  function setCreateFormula(on, opts) {
+    opts = opts || {};
+    const keepComposition = !!opts.keepComposition;
     const createBlock = $("#createBlock");
     const formulaField = $("#formulaField");
-    if (createBlock) createBlock.classList.toggle("hidden", !on);
+
     if (formulaField) {
       const control = $(".field-control", formulaField);
       if (control) {
@@ -376,17 +554,39 @@
         control.classList.toggle("disabled", on);
       }
     }
+
     if (on) {
+      // Переход в создание: можно редактировать текущий состав (в т.ч. из готовой формулы)
       const val = $("#formulaValue");
+      if (val && !keepComposition) {
+        // если состав уже есть — очищаем только имя готового бенчмарка
+      }
       if (val) {
         val.textContent = "";
         val.classList.add("placeholder");
       }
+      if (createBlock) createBlock.classList.remove("hidden");
+      if (!keepComposition && $$(".item-row").length === 0) {
+        $("#indexesList").innerHTML = indexRow("", null, false);
+        bindRowList($("#indexesList"));
+        bindRowList($("#assetsList"));
+      } else {
+        setRowsEditable(true);
+      }
+      showMatchBanner(null);
+      const root = $("#benchmarkForm");
+      if (root) root.classList.remove("is-view");
     } else {
       showMatchBanner(null);
-      $("#matchAnnotation")?.classList.add("hidden");
+      const hasFormula = !!($("#formulaValue")?.textContent || "").trim();
+      const hasRows = $$(".item-row").length > 0;
+      if (createBlock) createBlock.classList.toggle("hidden", !hasFormula && !hasRows);
+      setRowsEditable(false);
+      const root = $("#benchmarkForm");
+      if (root) root.classList.toggle("is-view", hasFormula);
     }
     refreshAll();
+    updateSaveButton();
   }
 
   function openModal(formulaName) {
@@ -398,21 +598,19 @@
     const astBody = $("#modalAssets");
     const indexes = f.parts.filter((p) => p.kind === "index");
     const assets = f.parts.filter((p) => p.kind === "asset");
-    const idxPct = indexes.reduce((a, p) => a + p.pct, 0);
-    const astPct = assets.reduce((a, p) => a + p.pct, 0);
-    $("#modalIndexesPct").textContent = idxPct + "%";
-    $("#modalAssetsPct").textContent = astPct + "%";
+    $("#modalIndexesPct").textContent = indexes.reduce((a, p) => a + p.pct, 0) + "%";
+    $("#modalAssetsPct").textContent = assets.reduce((a, p) => a + p.pct, 0) + "%";
     idxBody.innerHTML = indexes
       .map(
         (p) => `
       <div class="modal-row">
-        <div class="field">
-          <span class="field-floating-label">Индекс</span>
-          <div class="field-control disabled"><span class="field-value">${p.name}</span></div>
+        <div class="field has-ext-label">
+          <span class="field-ext-label">Индекс</span>
+          <div class="field-box"><div class="field-control disabled"><span class="field-value">${p.name}</span></div></div>
         </div>
-        <div class="field pct-field">
-          <span class="field-floating-label">Процент</span>
-          <div class="field-control disabled"><span class="field-value">${p.pct}</span></div>
+        <div class="field pct-field has-ext-label">
+          <span class="field-ext-label">Процент</span>
+          <div class="field-box"><div class="field-control disabled"><span class="field-value">${p.pct}</span></div></div>
         </div>
       </div>`
       )
@@ -421,13 +619,13 @@
       .map(
         (p) => `
       <div class="modal-row">
-        <div class="field">
-          <span class="field-floating-label">Актив</span>
-          <div class="field-control disabled"><span class="field-value">${p.name}</span></div>
+        <div class="field has-ext-label">
+          <span class="field-ext-label">Актив</span>
+          <div class="field-box"><div class="field-control disabled"><span class="field-value">${p.name}</span></div></div>
         </div>
-        <div class="field pct-field">
-          <span class="field-floating-label">Процент</span>
-          <div class="field-control disabled"><span class="field-value">${p.pct}</span></div>
+        <div class="field pct-field has-ext-label">
+          <span class="field-ext-label">Процент</span>
+          <div class="field-box"><div class="field-control disabled"><span class="field-value">${p.pct}</span></div></div>
         </div>
       </div>`
       )
@@ -443,32 +641,13 @@
   function applyMatchedFormula(name) {
     const f = KNOWN_FORMULAS.find((x) => x.name === name) || KNOWN_FORMULAS[0];
     $("#createFormula").checked = false;
-    setCreateFormula(false);
     $("#formulaValue").textContent = f.name;
     $("#formulaValue").classList.remove("placeholder");
-    const indexes = f.parts.filter((p) => p.kind === "index");
-    const assets = f.parts.filter((p) => p.kind === "asset");
-    $("#indexesList").innerHTML = indexes.map((p) => indexRow(p.name, p.pct)).join("");
-    $("#assetsList").innerHTML = assets.map((p) => assetRow(p.name, p.pct)).join("");
-    $("#createBlock").classList.remove("hidden");
-    $$("#createBlock .add-link").forEach((el) => el.classList.add("hidden"));
-    // rebind
-    delete $("#indexesList").dataset.bound;
-    delete $("#assetsList").dataset.bound;
-    bindRowList($("#indexesList"));
-    bindRowList($("#assetsList"));
+    loadFormulaParts(f, true);
     matchLocked = false;
     showMatchBanner(null);
-    $("#matchAnnotation")?.classList.add("hidden");
-    setViewMode(false);
-    // after apply — show as selected ready formula with breakdown (editable off for rows like view of ready)
-    $$("#indexesList .field-control, #indexesList .pct-input, #indexesList .icon-btn, #assetsList .field-control, #assetsList .pct-input, #assetsList .icon-btn").forEach(
-      (el) => {
-        el.disabled = true;
-        el.classList?.add?.("disabled");
-      }
-    );
-    refreshAll();
+    setCreateFormula(false);
+    setRowsEditable(false);
     closeModal();
     toast("Формула применена");
   }
@@ -486,113 +665,6 @@
     }
   }
 
-  function applyPreset(name) {
-    matchLocked = false;
-    closeModal();
-    $("#matchAnnotation")?.classList.add("hidden");
-    $("#viewAnnotation")?.classList.add("hidden");
-    $("#tooltipFormula")?.classList.remove("show");
-    showMatchBanner(null);
-
-    if (name === "empty") {
-      $("#createFormula").checked = false;
-      setCreateFormula(false);
-      setViewMode(false);
-      resetLists();
-      $("#formulaValue").textContent = "";
-      $("#formulaValue").classList.add("placeholder");
-      $("#freqValue").textContent = "";
-      $("#freqValue").classList.add("placeholder");
-      $("#statusCard").classList.add("hidden");
-    } else if (name === "create") {
-      $("#createFormula").checked = true;
-      setCreateFormula(true);
-      setViewMode(false);
-      resetLists();
-      $("#indexesList").innerHTML = indexRow("", null);
-      bindRowList($("#indexesList"));
-      bindRowList($("#assetsList"));
-      $("#freqValue").textContent = "Раз в месяц";
-      $("#freqValue").classList.remove("placeholder");
-      refreshAll();
-    } else if (name === "underfill") {
-      $("#createFormula").checked = true;
-      setCreateFormula(true);
-      setViewMode(false);
-      resetLists();
-      $("#indexesList").innerHTML = indexRow("Мосбиржа", 35) + indexRow("РТС", 20);
-      $("#assetsList").innerHTML = assetRow("Золото", 20);
-      bindRowList($("#indexesList"));
-      bindRowList($("#assetsList"));
-      $("#freqValue").textContent = "Раз в месяц";
-      $("#freqValue").classList.remove("placeholder");
-      $("#tooltipFormula")?.classList.add("show");
-      refreshAll();
-    } else if (name === "filled") {
-      $("#createFormula").checked = true;
-      setCreateFormula(true);
-      setViewMode(false);
-      resetLists();
-      // 100%, но веса ≠ известному бенчмарку → без баннера совпадения
-      $("#indexesList").innerHTML = indexRow("Мосбиржа", 70) + indexRow("РТС", 10);
-      $("#assetsList").innerHTML = assetRow("Золото", 20);
-      bindRowList($("#indexesList"));
-      bindRowList($("#assetsList"));
-      $("#freqValue").textContent = "Раз в месяц";
-      $("#freqValue").classList.remove("placeholder");
-      refreshAll();
-    } else if (name === "match") {
-      $("#createFormula").checked = true;
-      setCreateFormula(true);
-      setViewMode(false);
-      resetLists();
-      // other order — still matches
-      $("#indexesList").innerHTML = indexRow("РТС", 20) + indexRow("Мосбиржа", 60);
-      $("#assetsList").innerHTML = assetRow("Золото", 20);
-      bindRowList($("#indexesList"));
-      bindRowList($("#assetsList"));
-      $("#freqValue").textContent = "Раз в месяц";
-      $("#freqValue").classList.remove("placeholder");
-      refreshAll();
-      $("#matchAnnotation")?.classList.remove("hidden");
-    } else if (name === "overfill") {
-      $("#createFormula").checked = true;
-      setCreateFormula(true);
-      setViewMode(false);
-      resetLists();
-      $("#indexesList").innerHTML = indexRow("Мосбиржа", 60) + indexRow("РТС", 20);
-      $("#assetsList").innerHTML = assetRow("Золото", 45);
-      bindRowList($("#indexesList"));
-      bindRowList($("#assetsList"));
-      $("#freqValue").textContent = "Раз в месяц";
-      $("#freqValue").classList.remove("placeholder");
-      refreshAll();
-      showMatchBanner(null);
-      matchLocked = false;
-      updateSaveButton();
-    } else if (name === "view") {
-      $("#createFormula").checked = false;
-      setCreateFormula(false);
-      $("#formulaValue").textContent = "Мосбиржа_60_РТС_20_Золото_20";
-      $("#formulaValue").classList.remove("placeholder");
-      $("#freqValue").textContent = "Раз в месяц";
-      $("#freqValue").classList.remove("placeholder");
-      resetLists();
-      $("#indexesList").innerHTML = indexRow("Мосбиржа", 60) + indexRow("РТС", 20);
-      $("#assetsList").innerHTML = assetRow("Золото", 20);
-      $("#createBlock").classList.remove("hidden");
-      bindRowList($("#indexesList"));
-      bindRowList($("#assetsList"));
-      refreshAll();
-      setViewMode(true);
-    } else if (name === "modal") {
-      applyPreset("match");
-      openModal("Мосбиржа_60_РТС_20_Золото_20");
-    }
-
-    $$(".mode-chip").forEach((c) => c.classList.toggle("active", c.dataset.mode === name));
-  }
-
   function initInteractive() {
     const formulaMenu = $("#formulaField .dropdown");
     const freqMenu = $("#freqField .dropdown");
@@ -605,23 +677,49 @@
     const createCb = $("#createFormula");
     if (createCb) {
       createCb.addEventListener("change", () => {
-        setCreateFormula(createCb.checked);
-        if (!createCb.checked) {
-          resetLists();
-          $("#statusCard").classList.add("hidden");
+        if (createCb.checked) {
+          const hasRows = $$(".item-row").length > 0;
+          setCreateFormula(true, { keepComposition: hasRows });
+          if (hasRows) {
+            // Разрешаем редактировать выбранную готовую формулу
+            setRowsEditable(true);
+            refreshAll();
+          } else {
+            resetLists();
+            $("#indexesList").innerHTML = indexRow("", null, false);
+            bindRowList($("#indexesList"));
+            bindRowList($("#assetsList"));
+            refreshAll();
+          }
+        } else {
+          const formula = ($("#formulaValue")?.textContent || "").trim();
+          if (formula) {
+            // Вернуться к просмотру готовой — но имя уже очищено при create.
+            // При снятии галочки без готовой формулы — чистим состав.
+            resetLists();
+            $("#createBlock").classList.add("hidden");
+            $("#statusCard").classList.add("hidden");
+            setCreateFormula(false);
+          } else {
+            resetLists();
+            $("#createBlock").classList.add("hidden");
+            $("#statusCard").classList.add("hidden");
+            setCreateFormula(false);
+          }
+          updateSaveButton();
         }
       });
     }
 
     $("#addIndex")?.addEventListener("click", () => {
-      $("#indexesList").insertAdjacentHTML("beforeend", indexRow("", null));
+      $("#indexesList").insertAdjacentHTML("beforeend", indexRow("", null, false));
       const row = $("#indexesList .item-row:last-child");
       $$(".field", row).forEach(initDropdown);
       refreshAll();
     });
 
     $("#addAsset")?.addEventListener("click", () => {
-      $("#assetsList").insertAdjacentHTML("beforeend", assetRow("", null));
+      $("#assetsList").insertAdjacentHTML("beforeend", assetRow("", null, false));
       const row = $("#assetsList .item-row:last-child");
       $$(".field", row).forEach(initDropdown);
       refreshAll();
@@ -634,31 +732,18 @@
       const v = e.detail?.value;
       if (!v) return;
       const f = KNOWN_FORMULAS.find((x) => x.name === v);
-      if (f) {
-        $("#createFormula").checked = false;
-        setCreateFormula(false);
-        $("#indexesList").innerHTML = f.parts
-          .filter((p) => p.kind === "index")
-          .map((p) => indexRow(p.name, p.pct))
-          .join("");
-        $("#assetsList").innerHTML = f.parts
-          .filter((p) => p.kind === "asset")
-          .map((p) => assetRow(p.name, p.pct))
-          .join("");
-        $("#createBlock").classList.remove("hidden");
-        delete $("#indexesList").dataset.bound;
-        delete $("#assetsList").dataset.bound;
-        bindRowList($("#indexesList"));
-        bindRowList($("#assetsList"));
-        $$("#createBlock .add-link").forEach((el) => el.classList.add("hidden"));
-        $$("#indexesList .field-control, #indexesList .pct-input, #indexesList .icon-btn, #assetsList .field-control, #assetsList .pct-input, #assetsList .icon-btn").forEach(
-          (el) => {
-            el.disabled = true;
-            el.classList?.add?.("disabled");
-          }
-        );
-        refreshAll();
+      if (!f) return;
+      $("#createFormula").checked = false;
+      $("#formulaValue").textContent = f.name;
+      $("#formulaValue").classList.remove("placeholder");
+      loadFormulaParts(f, true);
+      const formulaControl = $("#formulaField .field-control");
+      if (formulaControl) {
+        formulaControl.disabled = false;
+        formulaControl.classList.remove("disabled");
       }
+      $("#benchmarkForm")?.classList.add("is-view");
+      updateSaveButton();
     });
 
     $("#freqField")?.addEventListener("change", () => updateSaveButton());
@@ -671,11 +756,9 @@
     $("#matchLink")?.addEventListener("click", () => {
       openModal($("#matchLink").dataset.formula || KNOWN_FORMULAS[0].name);
     });
-
     $("#btnApplyMatch")?.addEventListener("click", () => {
       openModal($("#matchLink")?.dataset.formula || KNOWN_FORMULAS[0].name);
     });
-
     $("#modalCancel")?.addEventListener("click", closeModal);
     $("#modalClose")?.addEventListener("click", closeModal);
     $("#modalApply")?.addEventListener("click", () => {
@@ -683,10 +766,6 @@
     });
     $("#benchmarkModal")?.addEventListener("click", (e) => {
       if (e.target === $("#benchmarkModal")) closeModal();
-    });
-
-    $$(".mode-chip").forEach((chip) => {
-      chip.addEventListener("click", () => applyPreset(chip.dataset.mode));
     });
 
     $$(".tab").forEach((tab) => {
@@ -699,7 +778,13 @@
       });
     });
 
-    applyPreset("empty");
+    // стартовое пустое состояние
+    $("#createFormula").checked = false;
+    setCreateFormula(false);
+    resetLists();
+    $("#createBlock").classList.add("hidden");
+    $("#statusCard").classList.add("hidden");
+    updateSaveButton();
   }
 
   function initStaticDropdowns() {
@@ -733,5 +818,5 @@
     else initStaticDropdowns();
   });
 
-  window.BenchmarkMock = { applyPreset, openModal, closeModal, FREQUENCIES, BENCHMARKS };
+  window.BenchmarkMock = { openModal, closeModal, FREQUENCIES, BENCHMARKS, INDEXES };
 })();
