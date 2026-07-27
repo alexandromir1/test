@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dropdown Research — выбор инструмента</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/dropdown-research.css" />
+</head>
+<body>
+  <header class="page-header">
+    <div class="page-header-inner">
+      <p class="eyebrow">UX Research · Fintech</p>
+      <h1>Dropdown Research</h1>
+      <p class="lead">
+        Исследование вариантов отображения длинных названий финансовых инструментов
+        в выпадающем списке. Цель — сравнить подходы и выбрать лучший для продакшена.
+      </p>
+      <p class="meta">12 вариантов · светлая тема · интерактивные демо</p>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <!-- 1 -->
+    <section class="card" data-variant="1">
+      <div class="card-badge recommended">Рекомендуемый</div>
+      <h2>1. Широкий Dropdown · две строки</h2>
+      <p class="card-desc">Поле узкое, меню 520–560px. Название сверху, ISIN/тикер снизу.</p>
+      <div class="demo">
+        <label class="demo-label">Инструмент</label>
+        <div class="dd dd-wide" data-dd="wide">
+          <button type="button" class="dd-trigger" aria-haspopup="listbox" aria-expanded="false">
+            <span class="dd-trigger-text is-placeholder">Выберите инструмент</span>
+            <svg class="dd-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="dd-panel dd-panel-wide" role="listbox" hidden></div>
+        </div>
+      </div>
+      <div class="pros-cons">
+        <div><strong>Плюсы</strong><ul><li>Полные названия читаются без горизонтального скролла</li><li>ISIN не конкурирует с названием</li><li>Минимум изменений в layout формы</li></ul></div>
+        <div><strong>Минусы</strong><ul><li>Меню может выходить за край экрана на узких формах</li><li>Без поиска список из 100+ пунктов утомителен</li></ul></div>
+      </div>
+    </section>
+
+    <!-- 2 -->
+    <section class="card" data-variant="2">
+      <h2>2. Две колонки</h2>
+      <p class="card-desc">Слева название, справа ISIN — выравнивание по колонкам для быстрого сканирования кодов.</p>
+      <div class="demo">
+        <label class="demo-label">Инструмент</label>
+        <div class="dd dd-cols" data-dd="cols">
+          <button type="button" class="dd-trigger">
+            <span class="dd-trigger-text is-placeholder">Выберите инструмент</span>
+            <svg class="dd-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="dd-panel dd-panel-cols" role="listbox" hidden></div>
+        </div>
+      </div>
+      <div class="pros-cons">
+        <div><strong>Плюсы</strong><ul><li>Коды выровнены — удобно искать глазами по ISIN</li><li>Привычный паттерн для табличных UI</li></ul></div>
+        <div><strong>Минусы</strong><ul><li>Длинные названия всё равно обрезаются слева</li><li>На мобиле колонки сжимаются плохо</li></ul></div>
+      </div>
+    </section>
+
+    <!-- 3 -->
+    <section class="card" data-variant="3">
+      <h2>3. Поиск внутри Dropdown</h2>
+      <p class="card-desc">Поле поиска сверху, фильтрация по названию и ISIN.</p>
+      <div class="demo">
+        <label class="demo-label">Инструмент</label>
+        <div class="dd dd-search" data-dd="search">
+          <button type="button" class="dd-trigger">
+            <span class="dd-trigger-text is-placeholder">Выберите инструмент</span>
+            <svg class="dd-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="dd-panel dd-panel-search" role="listbox" hidden>
+            <div class="dd-search-box sticky">
+              <input type="search" class="dd-search-input" placeholder="Поиск по названию или ISIN…" autocomplete="off" />
+            </div>
+            <div class="dd-list"></div>
+          </div>
+        </div>
+      </div>
+      <div class="pros-cons">
+        <div><strong>Плюсы</strong><ul><li>Масштабируется на большие справочники</li><li>Ожидаемое поведение для power-users</li></ul></div>
+        <div><strong>Минусы</strong><ul><li>Без широкого меню длинные имена всё ещё страдают</li><li>Нужен фокус на input при открытии</li></ul></div>
+      </div>
+    </section>
+
+    <!-- 4 -->
+    <section class="card card-featured" data-variant="4">
+      <div class="card-badge realistic">Для продакшена</div>
+      <h2>4. Широкий + поиск + двухстрочные элементы</h2>
+      <p class="card-desc">Наиболее реалистичный вариант для профессиональной финансовой системы.</p>
+      <div class="demo">
+        <label class="demo-label">Инструмент</label>
+        <div class="dd dd-pro" data-dd="pro">
+          <button type="button" class="dd-trigger">
+            <span class="dd-trigger-text is-placeholder">Выберите инструмент</span>
+            <svg class="dd-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="dd-panel dd-panel-pro" role="listbox" hidden>
+            <div class="dd-search-box sticky">
+              <input type="search" class="dd-search-input" placeholder="Название, ISIN, тикер…" autocomplete="off" />
+            </div>
+            <div class="dd-list"></div>
+            <div class="dd-footer sticky"><span class="dd-count"></span></div>
+          </div>
+        </div>
+      </div>
+      <div class="pros-cons">
+        <div><strong>Плюсы</strong><ul><li>Читаемость + скорость поиска</li><li>Счётчик результатов снижает тревожность</li><li>Ближе всего к Bloomberg / Terminal-like UX</li></ul></div>
+        <div><strong>Минусы</strong><ul><li>Сложнее в реализации</li><li>Требует аккуратной клавиатурной навигации</li></ul></div>
+      </div>
+    </section>
+
+    <!-- 5 -->
+    <section class="card" data-variant="5">
+      <h2>5. Стандартный Dropdown + Tooltip</h2>
+      <p class="card-desc">Название обрезается многоточием; полный текст — в tooltip при hover.</p>
+      <div class="demo">
+        <label class="demo-label">Инструмент</label>
+        <div class="dd dd-tooltip" data-dd="tooltip">
+          <button type="button" class="dd-trigger">
+            <span class="dd-trigger-text is-placeholder">Выберите инструмент</span>
+            <svg class="dd-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="dd-panel dd-panel-narrow" role="listbox" hidden></div>
+        </div>
+      </div>
+      <div class="pros-cons">
+        <div><strong>Плюсы</strong><ul><li>Минимальные изменения UI</li><li>Компактно в плотных формах</li></ul></div>
+        <div><strong>Минусы</strong><ul><li>Tooltip неудобен для клавиатуры и тач</li><li>Сравнение пунктов требует hover по каждому</li><li>Плохо масштабируется на полные названия</li></ul></div>
+      </div>
+    </section>
+
+    <!-- 6 -->
+    <section class="card" data-variant="6">
+      <h2>6. Компактная таблица</h2>
+      <p class="card-desc">Колонки: Название · ISIN · Тип. Исследовательский вариант для корпоративных систем.</p>
+      <div class="demo">
+        <label class="demo-label">Инструмент</label>
+        <div class="dd dd-table" data-dd="table">
+          <button type="button" class="dd-trigger">
+            <span class="dd-trigger-text is-placeholder">Выберите инструмент</span>
+            <svg class="dd-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="dd-panel dd-panel-table" role="listbox" hidden>
+            <div class="dd-table-head">
+              <span>Название</span><span>ISIN / код</span><span>Тип</span>
+            </div>
+            <div class="dd-list"></div>
+          </div>
+        </div>
+      </div>
+      <div class="pros-cons">
+        <div><strong>Плюсы</strong><ul><li>Максимум данных за один взгляд</li><li>Хорошо для back-office</li></ul></div>
+        <div><strong>Минусы</strong><ul><li>Тяжеловесно для простых форм</li><li>На узких экранах нужна адаптация</li></ul></div>
+      </div>
+    </section>
+
+    <!-- 7 -->
+    <section class="card" data-variant="7">
+      <h2>7. Фиксированная колонка ISIN</h2>
+      <p class="card-desc">ISIN всегда справа в mono-шрифте фиксированной ширины; название занимает остаток и переносится.</p>
+      <div class="demo">
+        <label class="demo-label">Инструмент</label>
+        <div class="dd dd-fixed" data-dd="fixed">
+          <button type="button" class="dd-trigger">
+            <span class="dd-trigger-text is-placeholder">Выберите инструмент</span>
+            <svg class="dd-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="dd-panel dd-panel-fixed" role="listbox" hidden></div>
+        </div>
+      </div>
+      <div class="pros-cons">
+        <div><strong>Плюсы</strong><ul><li>Коды образуют «столбик» — отличное сканирование</li><li>Названия могут быть многострочными</li></ul></div>
+        <div><strong>Минусы</strong><ul><li>Занимает больше вертикали на пункт</li></ul></div>
+      </div>
+    </section>
+
+    <!-- 8 -->
+    <section class="card" data-variant="8">
+      <h2>8. Закреплённый поиск + sticky-хедер</h2>
+      <p class="card-desc">Поиск и подписи колонок прилипают при скролле длинного списка.</p>
+      <div class="demo">
+        <label class="demo-label">Инструмент</label>
+        <div class="dd dd-sticky" data-dd="sticky">
+          <button type="button" class="dd-trigger">
+            <span class="dd-trigger-text is-placeholder">Выберите инструмент</span>
+            <svg class="dd-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="dd-panel dd-panel-sticky" role="listbox" hidden>
+            <div class="dd-search-box sticky">
+              <input type="search" class="dd-search-input" placeholder="Фильтр…" autocomplete="off" />
+            </div>
+            <div class="dd-table-head sticky-sub">
+              <span>Название</span><span>Код</span>
+            </div>
+            <div class="dd-list dd-list-tall"></div>
+          </div>
+        </div>
+      </div>
+      <div class="pros-cons">
+        <div><strong>Плюсы</strong><ul><li>Ориентация не теряется в длинном списке</li><li>Поиск всегда под рукой</li></ul></div>
+        <div><strong>Минусы</strong><ul><li>«Съедает» высоту viewport у панели</li></ul></div>
+      </div>
+    </section>
+
+    <!-- 9 -->
+    <section class="card" data-variant="9">
+      <h2>9. Группировка по типу бумаги</h2>
+      <p class="card-desc">Секции: Облигации · Акции · Депозиты · Прочее. Заголовки групп sticky.</p>
+      <div class="demo">
+        <label class="demo-label">Инструмент</label>
+        <div class="dd dd-group" data-dd="group">
+          <button type="button" class="dd-trigger">
+            <span class="dd-trigger-text is-placeholder">Выберите инструмент</span>
+            <svg class="dd-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="dd-panel dd-panel-group" role="listbox" hidden>
+            <div class="dd-list"></div>
+          </div>
+        </div>
+      </div>
+      <div class="pros-cons">
+        <div><strong>Плюсы</strong><ul><li>Снижает когнитивную нагрузку</li><li>Хорошо, если пользователь знает тип заранее</li></ul></div>
+        <div><strong>Минусы</strong><ul><li>Без поиска всё равно долго</li><li>Граничные кейсы (гибриды) усложняют модель</li></ul></div>
+      </div>
+    </section>
+
+    <!-- 10 -->
+    <section class="card" data-variant="10">
+      <h2>10. Подсветка совпадений поиска</h2>
+      <p class="card-desc">Широкий список + поиск; совпадения в названии и ISIN подсвечиваются.</p>
+      <div class="demo">
+        <label class="demo-label">Инструмент</label>
+        <div class="dd dd-hl" data-dd="highlight">
+          <button type="button" class="dd-trigger">
+            <span class="dd-trigger-text is-placeholder">Выберите инструмент</span>
+            <svg class="dd-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="dd-panel dd-panel-pro" role="listbox" hidden>
+            <div class="dd-search-box sticky">
+              <input type="search" class="dd-search-input" placeholder="Попробуйте: газпром, RU000, ленэнерго…" autocomplete="off" />
+            </div>
+            <div class="dd-list"></div>
+          </div>
+        </div>
+      </div>
+      <div class="pros-cons">
+        <div><strong>Плюсы</strong><ul><li>Мгновенная обратная связь «почему этот пункт»</li><li>Ускоряет обучение новичков</li></ul></div>
+        <div><strong>Минусы</strong><ul><li>Подсветка может шуметь при коротких запросах</li></ul></div>
+      </div>
+    </section>
+
+    <!-- 11 -->
+    <section class="card" data-variant="11">
+      <h2>11. Виртуализация длинного списка</h2>
+      <p class="card-desc">Рендерятся только видимые строки (~12 из 200+). Демо производительности для больших справочников.</p>
+      <div class="demo">
+        <label class="demo-label">Инструмент <span class="hint">~220 позиций</span></label>
+        <div class="dd dd-virt" data-dd="virtual">
+          <button type="button" class="dd-trigger">
+            <span class="dd-trigger-text is-placeholder">Выберите инструмент</span>
+            <svg class="dd-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="dd-panel dd-panel-pro" role="listbox" hidden>
+            <div class="dd-search-box sticky">
+              <input type="search" class="dd-search-input" placeholder="Поиск…" autocomplete="off" />
+            </div>
+            <div class="dd-virt-viewport">
+              <div class="dd-virt-spacer"></div>
+              <div class="dd-virt-window"></div>
+            </div>
+            <div class="dd-footer sticky"><span class="dd-count"></span></div>
+          </div>
+        </div>
+      </div>
+      <div class="pros-cons">
+        <div><strong>Плюсы</strong><ul><li>Стабильный FPS на тысячах строк</li><li>Обязателен для enterprise-справочников</li></ul></div>
+        <div><strong>Минусы</strong><ul><li>Сложнее accessibility и scroll-restoration</li><li>Overkill для списков &lt; 50</li></ul></div>
+      </div>
+    </section>
+
+    <!-- 12 -->
+    <section class="card" data-variant="12">
+      <h2>12. Название + meta-chip</h2>
+      <p class="card-desc">Полное название в одну/две строки; ISIN и тип — компактные chips справа/снизу.</p>
+      <div class="demo">
+        <label class="demo-label">Инструмент</label>
+        <div class="dd dd-chips" data-dd="chips">
+          <button type="button" class="dd-trigger">
+            <span class="dd-trigger-text is-placeholder">Выберите инструмент</span>
+            <svg class="dd-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="dd-panel dd-panel-chips" role="listbox" hidden></div>
+        </div>
+      </div>
+      <div class="pros-cons">
+        <div><strong>Плюсы</strong><ul><li>Современный визуальный язык</li><li>Тип бумаги считывается мгновенно по цвету chip</li></ul></div>
+        <div><strong>Минусы</strong><ul><li>Chips занимают место — меньше пунктов на экран</li><li>Риск «украшательства» без пользы</li></ul></div>
+      </div>
+    </section>
+
+    <section class="card card-summary">
+      <h2>Предварительный вывод для ревью</h2>
+      <ol>
+        <li><strong>Вариант 4</strong> — базовый кандидат в прод (широкий + поиск + 2 строки).</li>
+        <li><strong>Вариант 10</strong> — усиление #4 подсветкой совпадений.</li>
+        <li><strong>Вариант 11</strong> — подключать, когда справочник &gt; ~100–150 позиций.</li>
+        <li><strong>Вариант 5 (tooltip)</strong> — не рекомендуется как основное решение.</li>
+      </ol>
+      <p class="note">Страница исследовательская: не привязана к текущему UI «Параметры заявки». Для клавиатуры: ↑↓, Enter, Esc.</p>
+    </section>
+  </main>
+
+  <script src="js/dropdown-research.js"></script>
+</body>
+</html>
