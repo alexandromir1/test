@@ -360,10 +360,18 @@ a {
   margin-left: 6px;
 }
 
-/* Floating-label select / input */
+/* Floating-label select / input (formula, frequency) */
 .field {
   position: relative;
   margin-bottom: 12px;
+}
+
+.field-ext-label {
+  display: block;
+  font-size: 12px;
+  color: var(--text-label);
+  margin-bottom: 6px;
+  line-height: 1.2;
 }
 
 .field-control {
@@ -385,15 +393,47 @@ a {
   line-height: 1.3;
 }
 
+/* Строки индекс/актив/процент — подпись снаружи, значение по центру */
+.field.has-ext-label .field-control {
+  min-height: 44px;
+  padding: 10px 40px 10px 14px;
+  align-items: center;
+}
+
+.field.has-ext-label .field-control.pct-input,
+.field.has-ext-label input.field-control {
+  display: block;
+  padding-right: 14px;
+}
+
+.field-box {
+  position: relative;
+}
+
+.field.has-ext-label .field-chevron {
+  top: 50%;
+}
+
 .field-control:hover:not(:disabled):not(.disabled) {
   background: var(--bg-input-hover);
 }
 
 .field-control:focus,
-.field.open .field-control {
+.field.open .field-control,
+.field.open .field-box .field-control {
   border-color: #333;
   background: #fff;
   box-shadow: 0 0 0 1px #333;
+}
+
+.field.open .field-chevron,
+.field.open .field-box .field-chevron {
+  transform: translateY(-50%) rotate(180deg);
+}
+
+.field.open .dropdown,
+.field.open .field-box .dropdown {
+  display: block;
 }
 
 .field-control:disabled,
@@ -669,7 +709,7 @@ a {
   display: flex;
   align-items: center;
   gap: 4px;
-  padding-top: 16px;
+  padding-top: 22px;
 }
 
 .icon-btn {
@@ -1026,31 +1066,6 @@ a {
   opacity: 0.5;
   cursor: not-allowed;
   transform: none;
-}
-
-/* Design annotation (blue note) */
-.annotation {
-  position: fixed;
-  right: 24px;
-  bottom: 24px;
-  max-width: 280px;
-  background: var(--blue-note);
-  color: #fff;
-  padding: 14px 16px;
-  border-radius: 10px;
-  font-size: 13px;
-  line-height: 1.45;
-  box-shadow: 0 8px 24px rgba(29, 161, 242, 0.35);
-  z-index: 100;
-}
-
-.annotation strong {
-  display: block;
-  margin-bottom: 4px;
-  font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  opacity: 0.85;
 }
 
 /* Toast */
