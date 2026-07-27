@@ -48,10 +48,14 @@
     <div class="main">
       <div class="mode-bar">
         <span style="font-size:12px;color:#8a8a8a;align-self:center;margin-right:4px">Режим:</span>
-        <button type="button" class="mode-chip active" data-mode="empty">1. Пустая форма</button>
-        <button type="button" class="mode-chip" data-mode="create">2. Создание формулы</button>
-        <button type="button" class="mode-chip" data-mode="filled">3. Заполненная</button>
-        <button type="button" class="mode-chip" data-mode="view">4. Просмотр</button>
+        <button type="button" class="mode-chip active" data-mode="empty">Пустая</button>
+        <button type="button" class="mode-chip" data-mode="create">Создание</button>
+        <button type="button" class="mode-chip" data-mode="underfill">Недобор 75%</button>
+        <button type="button" class="mode-chip" data-mode="filled">100%</button>
+        <button type="button" class="mode-chip" data-mode="overfill">Перебор 125%</button>
+        <button type="button" class="mode-chip" data-mode="match">Совпадение</button>
+        <button type="button" class="mode-chip" data-mode="modal">Модалка</button>
+        <button type="button" class="mode-chip" data-mode="view">Просмотр</button>
         <a href="index.html" class="mode-chip" style="margin-left:auto">← Все макеты</a>
       </div>
 
@@ -95,7 +99,10 @@
               <div class="field" id="formulaField">
                 <span class="field-floating-label">
                   Готовый бенчмарк
-                  <svg class="info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
+                  <span class="tooltip-wrap" id="tooltipFormula">
+                    <svg class="info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
+                    <span class="tooltip-bubble">Готовый бенчмарк из списка не редактируется</span>
+                  </span>
                 </span>
                 <button type="button" class="field-control">
                   <span class="field-value placeholder" id="formulaValue"></span>
@@ -122,11 +129,11 @@
                   <span class="sub-section-title">Индексы</span>
                   <span class="badge-pct" id="indexesPct">0%</span>
                 </div>
+                <div class="row-list" id="indexesList"></div>
                 <button type="button" class="add-link" id="addIndex">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
                   Добавить индекс
                 </button>
-                <div class="row-list" id="indexesList"></div>
               </div>
 
               <div class="sub-section">
@@ -134,11 +141,11 @@
                   <span class="sub-section-title">Активы</span>
                   <span class="badge-pct" id="assetsPct">0%</span>
                 </div>
+                <div class="row-list" id="assetsList"></div>
                 <button type="button" class="add-link" id="addAsset">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
                   Добавить актив
                 </button>
-                <div class="row-list" id="assetsList"></div>
               </div>
             </div>
 
@@ -159,16 +166,26 @@
               </div>
             </div>
 
+            <div class="match-banner hidden" id="matchBanner">
+              <div class="match-banner-head">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
+                <span>Найден готовый бенчмарк</span>
+              </div>
+              <button type="button" class="match-banner-link" id="matchLink" data-formula="Мосбиржа_60_РТС_20_Золото_20">Мосбиржа_60_РТС_20_Золото_20</button>
+              <button type="button" class="btn-apply" id="btnApplyMatch">Применить</button>
+            </div>
+
             <button type="button" class="btn-save" id="btnSave">Сохранить</button>
           </div>
 
           <aside class="form-aside">
             <div class="status-card hidden" id="statusCard">
               <div class="status-card-title">
-                <span>Распределено 0%</span>
+                <span id="statusTitle">Распределено 0%</span>
                 <svg class="info" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
               </div>
               <div class="status-bar"><div class="status-bar-fill" style="width:0%"></div></div>
+              <div class="status-sub hidden" id="statusSub"></div>
             </div>
           </aside>
         </div>
@@ -176,9 +193,48 @@
     </div>
   </div>
 
+  <div class="modal-overlay" id="benchmarkModal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <div>
+          <div class="modal-title" id="modalTitle">Бенчмарк</div>
+          <div class="modal-subtitle" id="modalSubtitle">Мосбиржа_60_РТС_20_Золото_20</div>
+        </div>
+        <button type="button" class="modal-close" id="modalClose" aria-label="Закрыть">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="sub-section">
+          <div class="sub-section-header">
+            <span class="sub-section-title">Индексы</span>
+            <span class="badge-pct" id="modalIndexesPct">80%</span>
+          </div>
+          <div id="modalIndexes"></div>
+        </div>
+        <div class="sub-section">
+          <div class="sub-section-header">
+            <span class="sub-section-title">Активы</span>
+            <span class="badge-pct" id="modalAssetsPct">20%</span>
+          </div>
+          <div id="modalAssets"></div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-ghost" id="modalCancel">Отмена</button>
+        <button type="button" class="btn-save" id="modalApply" style="margin-top:0;min-width:120px;height:40px">Применить</button>
+      </div>
+    </div>
+  </div>
+
   <div class="annotation hidden" id="viewAnnotation">
     <strong>Аннотация</strong>
     режим просмотра — поля дизейбл, нет кнопок «добавить актив и индекс»
+  </div>
+
+  <div class="annotation hidden" id="matchAnnotation" style="bottom:120px">
+    <strong>Аннотация</strong>
+    при проверке проверять нет ли такого же бенча по весам, но с другим порядком индексов/активов
   </div>
 
   <div class="toast" aria-live="polite"></div>
