@@ -293,12 +293,12 @@
           <span class="field-ext-label">Процент</span>
           <div class="field-box">
             <input class="field-control pct-input" type="text" value="${pctVal}"${dis} />
+            <button type="button" class="pct-clear btn-clear select-icon${hideSelect}" title="Очистить процент" aria-label="Очистить процент"${dis}>
+              <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+            </button>
           </div>
         </div>
         <div class="row-actions select-icon${hideSelect}">
-          <button type="button" class="icon-btn btn-clear" title="Очистить" aria-label="Очистить"${dis}>
-            <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
-          </button>
           <button type="button" class="icon-btn btn-remove" title="Удалить" aria-label="Удалить"${dis}>
             <svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
           </button>
@@ -325,12 +325,12 @@
           <span class="field-ext-label">Процент</span>
           <div class="field-box">
             <input class="field-control pct-input" type="text" value="${pctVal}"${dis} />
+            <button type="button" class="pct-clear btn-clear select-icon${hideSelect}" title="Очистить процент" aria-label="Очистить процент"${dis}>
+              <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+            </button>
           </div>
         </div>
         <div class="row-actions select-icon${hideSelect}">
-          <button type="button" class="icon-btn btn-clear" title="Очистить" aria-label="Очистить"${dis}>
-            <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
-          </button>
           <button type="button" class="icon-btn btn-remove" title="Удалить" aria-label="Удалить"${dis}>
             <svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
           </button>
@@ -492,12 +492,7 @@
       }
       if (clear && !clear.disabled) {
         const row = clear.closest(".item-row");
-        const val = $(".field-value", row);
         const pct = $(".pct-input", row);
-        if (val) {
-          val.textContent = "";
-          val.classList.add("placeholder");
-        }
         if (pct) pct.value = "";
         refreshAll();
       }
@@ -566,10 +561,12 @@
         val.classList.add("placeholder");
       }
       if (createBlock) createBlock.classList.remove("hidden");
+      // Пустой старт: только кнопки «добавить», без строк
       if (!keepComposition && $$(".item-row").length === 0) {
-        $("#indexesList").innerHTML = indexRow("", null, false);
+        resetLists();
         bindRowList($("#indexesList"));
         bindRowList($("#assetsList"));
+        setRowsEditable(true);
       } else {
         setRowsEditable(true);
       }
@@ -681,31 +678,23 @@
           const hasRows = $$(".item-row").length > 0;
           setCreateFormula(true, { keepComposition: hasRows });
           if (hasRows) {
-            // Разрешаем редактировать выбранную готовую формулу
             setRowsEditable(true);
             refreshAll();
           } else {
+            // Изначально пусто — только плюсики добавить индекс/актив
             resetLists();
-            $("#indexesList").innerHTML = indexRow("", null, false);
+            $("#createBlock").classList.remove("hidden");
             bindRowList($("#indexesList"));
             bindRowList($("#assetsList"));
+            setRowsEditable(true);
+            $("#statusCard").classList.add("hidden");
             refreshAll();
           }
         } else {
-          const formula = ($("#formulaValue")?.textContent || "").trim();
-          if (formula) {
-            // Вернуться к просмотру готовой — но имя уже очищено при create.
-            // При снятии галочки без готовой формулы — чистим состав.
-            resetLists();
-            $("#createBlock").classList.add("hidden");
-            $("#statusCard").classList.add("hidden");
-            setCreateFormula(false);
-          } else {
-            resetLists();
-            $("#createBlock").classList.add("hidden");
-            $("#statusCard").classList.add("hidden");
-            setCreateFormula(false);
-          }
+          resetLists();
+          $("#createBlock").classList.add("hidden");
+          $("#statusCard").classList.add("hidden");
+          setCreateFormula(false);
           updateSaveButton();
         }
       });
